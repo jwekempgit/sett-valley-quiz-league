@@ -1,0 +1,366 @@
+{
+ "date": "2026-12-03",
+ "halves": [
+  {
+   "title": "First half",
+   "questions": [
+    {
+     "n": 1,
+     "q": "Name any one of the three acts who have been announced as Glastonbury headliners for next year.",
+     "a": "Sam Fender, Harry Styles or Billie Eilish"
+    },
+    {
+     "n": 2,
+     "q": "A rocking horse on display at the Victoria and Albert Museum is traditionally thought to have belonged to which 17th Century English king?",
+     "a": "Charles I"
+    },
+    {
+     "n": 3,
+     "q": "The Vincent Lombardi trophy is awarded to the winners of which annual sporting fixture?",
+     "a": "The Super Bowl"
+    },
+    {
+     "n": 4,
+     "q": "Huckleberry, whortleberry and hurtleberry are all dialect names for which edible berry?",
+     "a": "Bilberry/blueberry"
+    },
+    {
+     "n": 5,
+     "q": "Which Connecticut town gives its name to a disease caused by the Barrella bacteria and spread by ticks?",
+     "a": "Lyme"
+    },
+    {
+     "n": 6,
+     "q": "What was the job of Enid Blyton’s character, Noddy?",
+     "a": "Taxi driver"
+    },
+    {
+     "n": 7,
+     "q": "US tech-lord Jensen Huang, who has been having an affair with an alleged Chinese spy, was fired and then reinstated as the head of which company?",
+     "a": "NVIDIA"
+    },
+    {
+     "n": 8,
+     "q": "Which creature, which often adorns Church of England lecterns, is the symbol of St John the Evangelist?",
+     "a": "Eagle"
+    },
+    {
+     "n": 9,
+     "q": "Four original copies of Magna Carta are known to exist. Two are held in the British Library. Name the location of either of the others.",
+     "a": "Salisbury Cathedral or Lincoln Castle",
+     "u": [
+      "Salisbury",
+      "Lincoln"
+     ]
+    },
+    {
+     "n": 10,
+     "q": "Denny Hulme is, so far, the only winner of the Formula One Drivers’ Championship from which country?",
+     "a": "New Zealand (he won in 1967)"
+    },
+    {
+     "n": 11,
+     "q": "Vanilla comes from what type of plant?",
+     "a": "Orchids"
+    },
+    {
+     "n": 12,
+     "q": "The government’s Be Ready campaign recommends stocking up on enough food and water supplies to last how long?",
+     "a": "Three days"
+    },
+    {
+     "n": 13,
+     "q": "Baron and Duke live in Helix Park near Falkirk. Who or what are they?",
+     "a": "Kelpies (statues of)"
+    },
+    {
+     "n": 14,
+     "q": "The Spanish royal court was based in which city, before it relocated to Madrid in 1561?",
+     "a": "Toledo"
+    },
+    {
+     "n": 15,
+     "q": "What life circumstance is shared by Nicole Kidman, Jason Momoa and Bruno Mars?",
+     "a": "They were all born in Honolulu, Hawaii",
+     "u": [
+      "Hawaii"
+     ]
+    },
+    {
+     "n": 16,
+     "q": "In 1848, at Sutter’s Mill in California, what was discovered that led to a major event in US history?",
+     "a": "Gold"
+    },
+    {
+     "n": 17,
+     "q": "Who was the last Englishman prior to Harry Kane to win the Ballon D'Or?",
+     "a": "Michael Owen"
+    },
+    {
+     "n": 18,
+     "q": "Uranus’ two non-Shakespeare moons are Belinda and Umbriel. They are named after characters in a poem by which English writer?",
+     "a": "Alexander Pope",
+     "u": [
+      "Pope"
+     ]
+    },
+    {
+     "n": 19,
+     "q": "The Hadrian’s Wall footpath passes through which two cities?",
+     "a": "Newcastle and Carlisle"
+    },
+    {
+     "n": 20,
+     "q": "What was the name of the Dodge Charger car in the Dukes of Hazzard?",
+     "a": "The General Lee"
+    },
+    {
+     "n": 21,
+     "q": "What is the name of the bridge connecting the Crimean peninsula to Russia that was critically damaged by Ukrainian drones in November?",
+     "a": "The Kerch Bridge (accept also the Crimean Bridge)"
+    },
+    {
+     "n": 22,
+     "q": "In Greek mythology, why did Paris award the golden apple to Aphrodite?",
+     "a": "She promised him the most beautiful woman in the world (i.e. Helen of Troy)"
+    },
+    {
+     "n": 23,
+     "q": "Give a year common to the lives of Ludwig van Beethoven and Benjamin Disraeli.",
+     "a": "1804-1827"
+    },
+    {
+     "n": 24,
+     "q": "The 2018 Australian cricket scandal, Sandpapergate, has recently erupted again. Against which test side were Australia playing during the original scandal?",
+     "a": "South Africa"
+    },
+    {
+     "n": 25,
+     "q": "Starship is the name of a potentially re-usable spacecraft being developed by which company?",
+     "a": "SpaceX"
+    },
+    {
+     "n": 26,
+     "q": "What does internet slang AI:DR stand for?",
+     "a": "AI:Didn’t Read (accept Artificial Intelligence: Didn’t Read)"
+    },
+    {
+     "n": 27,
+     "q": "American art dealer, William Acquavella recently purchased Chataigniers en fleurs from Sotheby’s for £145 million. Who painted it?",
+     "a": "Vincent van Gogh"
+    },
+    {
+     "n": 28,
+     "q": "The Gold Coast gained independence from the UK in 1957 and changed its name in the process. What is it now called?",
+     "a": "Ghana"
+    },
+    {
+     "n": 29,
+     "q": "Actors Jack Lowden, Callum Turner and Josh O’Connor have all recently failed to win which coveted role?",
+     "a": "James Bond"
+    },
+    {
+     "n": 30,
+     "q": "Which of Edward I’s Ring of Iron castles is on Anglesey?",
+     "a": "Beaumaris castle"
+    }
+   ],
+   "spares": [
+    {
+     "q": "The 2nd of which month is All Souls’ Day in the Christian calendar?",
+     "a": "November"
+    },
+    {
+     "q": "Who is the only English king also to have been crowned King of France (in 1431)?",
+     "a": "Henry VI"
+    },
+    {
+     "q": "What weather data is logged by a Campbell-Stokes recorder?",
+     "a": "Hours of sunshine"
+    }
+   ]
+  },
+  {
+   "title": "Second half",
+   "questions": [
+    {
+     "n": 31,
+     "q": "Who is the only person to have won the Formula One Driver’s Championship in an eponymous car?",
+     "a": "Jack Brabham"
+    },
+    {
+     "n": 32,
+     "q": "The sap of which group of plants is fermented to produce alcoholic drinks such as Mescal and Tequila?",
+     "a": "Agave"
+    },
+    {
+     "n": 33,
+     "q": "Nusantara Capital City is currently under construction. When finished, it will become the capital of which highly populous nation?",
+     "a": "Indonesia"
+    },
+    {
+     "n": 34,
+     "q": "In November, Filipino singer, Carmelle, was the debut winner of which contest?",
+     "a": "Eurovision Asia"
+    },
+    {
+     "n": 35,
+     "q": "Every year, actor James Holmes makes what significant contribution to Buxton’s festive season?",
+     "a": "He is the pantomime dame at the Opera House"
+    },
+    {
+     "n": 36,
+     "q": "The world’s tallest statue, the Statue of Unity, stands by the Narmada river in which country?",
+     "a": "India (figure and base together are 240m tall. It’s massive!)"
+    },
+    {
+     "n": 37,
+     "q": "The coronet that King Charles wore at his investiture as Prince of Wales in 1969 is topped by an orb, made from a gold-plated item of what sports equipment?",
+     "a": "A ping pong ball"
+    },
+    {
+     "n": 38,
+     "q": "A Zamboni is a vital piece of equipment in which sport?",
+     "a": "Ice skating (it cleans the surface of the rink/track)"
+    },
+    {
+     "n": 39,
+     "q": "What word is common to the moving solar line that separates day from night, an Arnold Schwarzenegger film and a brand of Nike trainers?",
+     "a": "Terminator"
+    },
+    {
+     "n": 40,
+     "q": "After Israel’s inconclusive general election in October, which opposition leader has been asked by the president to try and form a government?",
+     "a": "Gadi Eisenkot",
+     "u": [
+      "Eisenkot"
+     ]
+    },
+    {
+     "n": 41,
+     "q": "A form of singing in Latin, where everyone sings the same part, was the only music permitted in the Western Christian Church until the 9th century. How is it known?",
+     "a": "Plainsong or Plainchant"
+    },
+    {
+     "n": 42,
+     "q": "A line of latitude is called a parallel. What is the equivalent name for a line of longitude?",
+     "a": "Meridian"
+    },
+    {
+     "n": 43,
+     "q": "In which 1976 Martin Scorsese film does the supporting cast include Jodie Foster, Cybill Shepherd and Harvey Keitel?",
+     "a": "Taxi Driver"
+    },
+    {
+     "n": 44,
+     "q": "How many complete copies of the Gutenberg Bible still exist?",
+     "a": "21 (accept 17-25)"
+    },
+    {
+     "n": 45,
+     "q": "The Welsh rugby union number 5 was named Man of the Match in the team’s recent victory over the All Blacks. Who is his famous sporting grandfather?",
+     "a": "Ian Botham"
+    },
+    {
+     "n": 46,
+     "q": "The NASA space ship launched in 1977 that is now one light day away from Earth (and still going) is called what?",
+     "a": "Voyager 1",
+     "u": [
+      "Voyager"
+     ]
+    },
+    {
+     "n": 47,
+     "q": "In July 1996, the Indian government officially changed the name of the city of Madras to what?",
+     "a": "Chennai"
+    },
+    {
+     "n": 48,
+     "q": "In which Bond film did Judi Dench play ‘M’ for the first time?",
+     "a": "GoldenEye"
+    },
+    {
+     "n": 49,
+     "q": "Who is the President of China?",
+     "a": "Xi Jinping",
+     "u": [
+      "Xi"
+     ]
+    },
+    {
+     "n": 50,
+     "q": "Which painter was appointed Palace Chamberlain by Phillip IV of Spain in 1651, and painted Las Meninas, which now hangs in the Prado?",
+     "a": "Diego Velázquez",
+     "u": [
+      "Velázquez"
+     ]
+    },
+    {
+     "n": 51,
+     "q": "Which rebellious leader’s wife and daughters were captured from Harlech Castle in 1409 and imprisoned in the Tower of London by Henry IV?",
+     "a": "Owain Glyndŵr"
+    },
+    {
+     "n": 52,
+     "q": "The Women’s Ballon d’Or was first awarded in 2018. Two players from which country have each won it three times?",
+     "a": "Spain"
+    },
+    {
+     "n": 53,
+     "q": "Charon, Styx and Nix are moons of which body in our solar system?",
+     "a": "Pluto"
+    },
+    {
+     "n": 54,
+     "q": "The manufacture of which Tesla product is being stopped (presumably on the grounds that it isn’t safe, it’s pig ugly and nobody likes it)?",
+     "a": "The Cybertruck"
+    },
+    {
+     "n": 55,
+     "q": "Which wading bird with a long curved beak was sacred to the ancient Egyptians?",
+     "a": "Ibis"
+    },
+    {
+     "n": 56,
+     "q": "Of the so-called New 7 Wonders of the World, which two are in South America?",
+     "a": "Christ the Redeemer (Brazil) and Machu Picchu (Peru)"
+    },
+    {
+     "n": 57,
+     "q": "The Striped Tomato was the nickname given to the red and white Gran Torino driven by which 1970s television cop duo?",
+     "a": "Starsky and Hutch"
+    },
+    {
+     "n": 58,
+     "q": "Give a year common to the lives of both Leonardo da Vinci and Nicolas Copernicus.",
+     "a": "1473-1519"
+    },
+    {
+     "n": 59,
+     "q": "At the 2016 Rio Olympic Games, US athlete Ryan Lochte and three of his teammates falsely claimed to have been robbed at gunpoint. What sport did all four compete in?",
+     "a": "Swimming"
+    },
+    {
+     "n": 60,
+     "q": "Demand for a vaccine against which painful condition has soared, since research is suggesting that it might have a protective effect against dementia?",
+     "a": "Shingles"
+    }
+   ],
+   "spares": [
+    {
+     "q": "The Shrine of St Cuthbert is located in which northern England cathedral?",
+     "a": "Durham Cathedral"
+    },
+    {
+     "q": "L. Ron Hubbard founded which religion-cum-criminal organisation?",
+     "a": "Scientology"
+    },
+    {
+     "q": "Which band wrote the song Valerie which was covered by Amy Winehouse?",
+     "a": "The Zutons"
+    }
+   ]
+  }
+ ],
+ "spares": []
+}
