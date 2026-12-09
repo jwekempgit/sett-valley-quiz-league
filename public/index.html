@@ -234,11 +234,12 @@ form.send { display: grid; gap: 16px }
 .q-link:hover { background: color-mix(in srgb, var(--accent) 15%, transparent) }
 /* Score: record a match question by question. The team going first has the odd questions, the other the evens. */
 .sc-sum { position: sticky; top: var(--top-h, 80px); z-index: 4; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.08) }
-.sc-tot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 2.6em); gap: 2px 6px; align-items: center; font-variant-numeric: tabular-nums }
+.sc-tot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 2.2em); gap: 4px 4px; align-items: center; font-variant-numeric: tabular-nums }
 .sc-tot .h { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; text-align: center }
-.sc-tot .t { font-weight: 700; display: grid; justify-items: start; gap: 1px; min-width: 0; line-height: 1.2; color: var(--ta) }
+.sc-tot .t { font-weight: 700; display: block; min-width: 0; line-height: 1.25; color: var(--ta) }
 .sc-tot .t.b { color: var(--tb) }
-.sc-tot .t span { max-width: 100% }
+.sc-tot .t span { white-space: normal !important; margin-right: 6px }
+.sc-tot .t .oe { display: inline-block; vertical-align: 2px; white-space: nowrap }
 .sc-tot .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .sc-tot .n { text-align: center; align-self: center; font: 600 1.05rem var(--font-display) }
 .sc-tot .n.all { font-size: 1.35rem; font-weight: 800 }
@@ -247,7 +248,7 @@ form.send { display: grid; gap: 16px }
 .sc-sum > * { min-width: 0 }
 .sc-top { display: flex; gap: 10px; align-items: center }
 .sc-top .sc-tot { flex: 1; min-width: 0 }
-.sc-clear { min-height: 36px; padding: 6px 12px; font-size: .9rem; flex: none }
+.sc-clear { min-height: 36px; padding: 6px 10px; font-size: .9rem; flex: none }
 .sc-tot .oe { font: 700 .68rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px; flex: none; color: var(--ta); background: var(--ta-soft); overflow: visible }
 .sc-tot .oe.b { color: var(--tb); background: var(--tb-soft) }
 .sc-send { display: flex; gap: 8px; align-items: center }
