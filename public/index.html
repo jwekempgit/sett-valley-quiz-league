@@ -369,7 +369,7 @@ footer a { color: inherit }
       </div>
       <div id="sc-ok" class="notice done" hidden></div>
       <div class="field" id="sc-first-wrap">
-        <span class="label" id="sc-first-label">Which team went first?</span>
+        <span class="label" id="sc-first-label">Which team goes first?</span>
         <div class="sc-firsts" role="group" aria-labelledby="sc-first-label" id="sc-firsts"></div>
       </div>
     </article>
@@ -866,7 +866,7 @@ $('sc-submit').addEventListener('click', async () => {
   const msg = $('sc-msg');
   const show = (text, kind) => { msg.hidden = false; msg.className = 'notice ' + kind; msg.textContent = text; };
   const cur = scCurrent();
-  if (!cur || !scState.first) return show('Pick the match and who went first.', 'error');
+  if (!cur || !scState.first) return show('Pick the match and which team goes first.', 'error');
   const { a1, b1, a2, b2, t } = scTotals();
   const homeScore = t.aKey === 'h' ? a1 + a2 : b1 + b2, awayScore = t.aKey === 'h' ? b1 + b2 : a1 + a2;
   const { w, m } = cur;
