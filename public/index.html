@@ -783,16 +783,14 @@ const scSave = st => store.set(SC_KEY, JSON.stringify(st));
 const scId = (w, m) => `${w.week}|${m.home}|${m.away}`;
 let scState = null, scSent = false;
 
-// The matches you can score: this week's (or the next) fixtures, and any played match still without a score.
+// The matches you can score: the next week's fixtures only (late or corrected scores go through Send).
 function scoreMatches() {
-  const today = todayIso(), out = [];
-  for (const w of league.weeks) {
-    const isNext = w.week === league.nextWeek;
-    if (!isNext && !(w.date <= today && w.matches.some(m => !m.played))) continue;
-    w.matches.forEach(m => { if (isNext || !m.played) out.push({ w, m }); });
-  }
-  return out;
+  const w = weekOf(league.nextWeek);
+  return w ? w.matches.map(m => ({ w, m })) : [];
 }
+// Scores from the Score page only go to the sheet from 9pm (UK time) on match night, so anyone can try it out before then.
+const londonNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; };
+const scOpen = w => londonNow() >= `${w.date}T21:00`;
 
 function renderScore() {
   const list = scoreMatches();
@@ -943,7 +941,7 @@ $('sc-submit').addEventListener('click', async () => {
   const { a1, b1, a2, b2, t } = scTotals();
   const homeScore = t.aKey === 'h' ? a1 + a2 : b1 + b2, awayScore = t.aKey === 'h' ? b1 + b2 : a1 + a2;
   const { w, m } = cur;
-  if (w.date > todayIso()) return show(`You can submit this on match night, ${longDay(w.date)}. Your scoring is saved on this phone till then.`, 'error');
+  if (!scOpen(w)) return show(`Practice run: nothing was sent. Scores can only be submitted from 9pm on match night (${longDay(w.date)}). Press Clear to start again.`, 'error');
   const code = ($('sc-code').value || store.get('svql-code') || '').trim();
   if (!code) { $('sc-code').focus(); return show('Enter the score code.', 'error'); }
   if (m.played && !confirm(`${m.home} v ${m.away} already shows ${m.homeScore}–${m.awayScore}. Replace it with ${homeScore}–${awayScore}?`)) return;
