@@ -268,6 +268,8 @@ form.send { display: grid; gap: 16px }
 :root[data-theme="dark"] .sc-q .opts button.a[aria-pressed="true"], :root[data-theme="dark"] .sc-q .opts button.b[aria-pressed="true"] { color: #03211b }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-q .opts button.a[aria-pressed="true"], :root:not([data-theme="light"]) .sc-q .opts button.b[aria-pressed="true"] { color: #03211b } }
 .sc-q.done { opacity: .92 }
+.sc-q.locked { opacity: .45 }
+.sc-q .opts button:disabled { cursor: not-allowed }
 .sc-q.todo-next { box-shadow: 0 0 0 2px var(--accent) }
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 28px }
 footer a { color: inherit }
@@ -362,7 +364,7 @@ footer a { color: inherit }
   <section class="view" id="view-score" hidden>
     <article class="card">
       <h2>Score a match</h2>
-      <p class="muted" style="margin:0">Keep score question by question. Tap who got each one right. The team going first has the odd questions, the team going second the evens. This phone keeps your scoring if the page closes.</p>
+      <p class="muted" style="margin:0">Keep score question by question. Tap who got each one right, in order: each question opens once the one before it is done. The team going first has the odd questions, the team going second the evens. This phone keeps your scoring if the page closes.</p>
       <div class="field">
         <label for="sc-match">Match</label>
         <select id="sc-match"></select>
@@ -832,9 +834,14 @@ function scTotalsDraw() {
   $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
   $('sc-submit').hidden = done < 60;
   $('sc-code-wrap').hidden = done < 60 || !!store.get('svql-code');
-  document.querySelectorAll('.sc-q.todo-next').forEach(el => el.classList.remove('todo-next'));
+  // Questions go in order: a question can't be scored until the one before it has an answer.
   const next = scState.a.findIndex(v => !v);
-  if (next >= 0) $('sc-q' + next).classList.add('todo-next');
+  document.querySelectorAll('.sc-q').forEach((li, i) => {
+    const locked = next >= 0 && i > next;
+    li.classList.toggle('todo-next', i === next);
+    li.classList.toggle('locked', locked);
+    li.querySelectorAll('button').forEach(b => { b.disabled = locked; });
+  });
 }
 
 $('sc-match').addEventListener('change', () => { $('sc-ok').hidden = true; scSent = false; scPick(true); });
@@ -849,8 +856,10 @@ $('sc-qs').addEventListener('click', e => {
   const b = e.target.closest('button[data-q]');
   if (!b) return;
   const i = Number(b.dataset.q);
-  // Tapping the chosen answer again clears it.
-  scState.a[i] = scState.a[i] === b.dataset.v ? null : b.dataset.v;
+  if (i > 0 && !scState.a[i - 1]) return;
+  // Tapping the chosen answer again clears it, but only for the last one answered, so there are never gaps.
+  if (scState.a[i] === b.dataset.v) { if (scState.a[i + 1]) return; scState.a[i] = null; }
+  else scState.a[i] = b.dataset.v;
   scSave(scState);
   const li = $('sc-q' + i);
   li.classList.toggle('done', !!scState.a[i]);
