@@ -248,7 +248,19 @@ form.send { display: grid; gap: 16px }
 .sc-sum > * { min-width: 0 }
 .sc-top { display: flex; gap: 10px; align-items: center }
 .sc-top .sc-tot { flex: 1; min-width: 0 }
-.sc-clear { min-height: 36px; padding: 6px 10px; font-size: .9rem; flex: none }
+.sc-clear { min-height: 36px; padding: 6px 10px; font-size: .9rem }
+.sc-side { flex: none; display: grid; gap: 4px; justify-items: center }
+.sc-count { font: 700 1rem var(--font-display); font-variant-numeric: tabular-nums; color: var(--muted) }
+/* Simple question timer: seconds only, amber from 20, red from 30. */
+.sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px }
+.sc-secs { font: 800 1.9rem/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: center; color: var(--ink) }
+.sc-secs.amber { color: #d98a00 }
+.sc-secs.red { color: var(--loss) }
+.sc-timer .btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; min-width: 5.2em }
+.sc-timer .btn:disabled { opacity: .4; cursor: not-allowed }
+.sc-sound { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0 }
+.sc-sound svg { width: 20px; height: 20px }
+.sc-sound[aria-pressed="false"] { color: var(--muted) }
 .sc-tot .oe { font: 700 .68rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px; flex: none; color: var(--ta); background: var(--ta-soft); overflow: visible }
 .sc-tot .oe.b { color: var(--tb); background: var(--tb-soft) }
 .sc-send { display: flex; gap: 8px; align-items: center; justify-content: center }
@@ -420,8 +432,13 @@ footer a { color: inherit }
     </article>
     <div id="sc-sheet" hidden>
       <div class="sc-sum" id="sc-sum">
-        <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div>
-        <span class="sc-prog" id="sc-prog"></span>
+        <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><div class="sc-side"><span class="sc-count" id="sc-prog" aria-label="Questions answered"></span><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div></div>
+        <div class="sc-timer">
+          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds">0</span>
+          <button class="btn" type="button" id="tm-go">Start</button>
+          <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
+          <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
+        </div>
         <div class="sc-send" id="sc-send" hidden>
           <input id="sc-code" type="text" placeholder="Score code" aria-label="Score code" autocomplete="off" autocapitalize="characters" spellcheck="false">
           <button class="btn" type="button" id="sc-submit">Submit</button>
@@ -876,7 +893,7 @@ function scTotalsDraw() {
     ${name(t.a, 'a')}<span class="n">${a1}</span><span class="n">${a2}</span><span class="n all">${a1 + a2}</span>
     ${name(t.b, 'b')}<span class="n">${b1}</span><span class="n">${b2}</span><span class="n all">${b1 + b2}</span>`;
   const done = scState.a.filter(Boolean).length;
-  $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
+  $('sc-prog').textContent = `${done}/60`;
   $('sc-send').hidden = done < 60;
   // Questions go in order: a question can't be scored until the one before it has an answer.
   const next = scState.a.findIndex(v => !v);
@@ -977,6 +994,54 @@ $('sc-submit').addEventListener('click', async () => {
     btn.disabled = false; btn.textContent = 'Submit';
   }
 });
+/* Question timer on the Score page: counts seconds; amber at 20 (one beep), red at 30 (a run of beeps, a home-made
+   end-of-time signal synthesised in the browser, not a recording). Sound on/off is kept on the phone (svql-sound). */
+const tm = { secs: 0, id: null, ctx: null };
+const SPEAKER_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const SPEAKER_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const soundOn = () => store.get('svql-sound') !== 'off';
+function tmSoundDraw() { const b = $('tm-sound'); b.setAttribute('aria-pressed', soundOn()); b.innerHTML = soundOn() ? SPEAKER_ON : SPEAKER_OFF; }
+function tmBeep(times, freq, len, gap) {
+  if (!soundOn() || !tm.ctx) return;
+  const t0 = tm.ctx.currentTime + 0.02;
+  for (let i = 0; i < times; i++) {
+    const o = tm.ctx.createOscillator(), g = tm.ctx.createGain(), at = t0 + i * (len + gap);
+    o.type = 'square'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.25, at + 0.01);
+    g.gain.setValueAtTime(0.25, at + len - 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    o.connect(g).connect(tm.ctx.destination);
+    o.start(at); o.stop(at + len + 0.02);
+  }
+}
+function tmDraw() {
+  const el = $('tm-secs');
+  el.textContent = tm.secs;
+  el.classList.toggle('amber', tm.secs >= 20 && tm.secs < 30);
+  el.classList.toggle('red', tm.secs >= 30);
+  $('tm-go').textContent = tm.id ? 'Stop' : 'Start';
+  $('tm-reset').disabled = !!tm.id || tm.secs === 0;
+}
+function tmTick() {
+  tm.secs++;
+  if (tm.secs === 20) tmBeep(1, 880, 0.25, 0);
+  if (tm.secs === 30) tmBeep(5, 660, 0.32, 0.12);
+  tmDraw();
+}
+$('tm-go').addEventListener('click', () => {
+  if (tm.id) { clearInterval(tm.id); tm.id = null; }
+  else {
+    // Browsers only allow sound after a tap, so set it up here.
+    try { tm.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); tm.ctx.resume?.(); } catch {}
+    tm.id = setInterval(tmTick, 1000);
+  }
+  tmDraw();
+});
+$('tm-reset').addEventListener('click', () => { if (tm.id) return; tm.secs = 0; tmDraw(); });
+$('tm-sound').addEventListener('click', () => { store.set('svql-sound', soundOn() ? 'off' : 'on'); tmSoundDraw(); });
+tmSoundDraw(); tmDraw();
+
 // Keep the running totals just under the sticky header.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', e.target.offsetHeight + 'px')).observe(document.querySelector('header.top'));
 
