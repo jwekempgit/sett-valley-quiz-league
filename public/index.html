@@ -261,12 +261,20 @@ form.send { display: grid; gap: 16px }
 .sc-count { font: 700 1rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--muted) }
 /* Simple question timer: seconds only, amber from 20, red from 30. */
 /* On the Score page the timer is a footer fixed to the bottom of the screen, where the nav bar usually sits. */
-.sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 2px solid var(--brand); box-shadow: 0 -6px 18px rgba(0,0,0,.15) }
+.sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; padding: 8px 12px max(8px, calc(env(safe-area-inset-bottom, 0px) - 14px)); background: #0b1f33; border-top: 2px solid var(--brand); box-shadow: 0 -6px 18px rgba(0,0,0,.25) }
 .sc-secs { font: 700 1.7rem/1 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: -.02em; white-space: pre; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg) }
 .sc-secs.amber { border-color: #d98a00 }
 .sc-secs.red { border-color: var(--loss) }
 .sc-secs.amber { color: #d98a00 }
 .sc-secs.red { color: var(--loss) }
+/* Dark footer: light timer digits, bright buttons. */
+.sc-timer .sc-secs { background: #06121f; color: #eef7ff; border-color: #2a4560 }
+.sc-timer .sc-secs.amber { color: #ffb02e; border-color: #ffb02e }
+.sc-timer .sc-secs.red { color: #ff6b5e; border-color: #ff6b5e }
+.sc-timer #tm-go { background: var(--brand); color: #03211b }
+.sc-timer #tm-reset { color: #eef7ff; border-color: #4a6782; background: none }
+.sc-timer .sc-sound { background: none; color: #eef7ff; border-color: #4a6782 }
+.sc-timer .sc-sound[aria-pressed="false"] { color: #7f97ad }
 .sc-timer .btn { min-height: 50px; padding: 8px 16px; font-size: 1rem; min-width: 5.4em }
 .sc-timer .sc-sound { width: 50px; height: 50px }
 .sc-timer .btn:disabled { opacity: .4; cursor: not-allowed }
