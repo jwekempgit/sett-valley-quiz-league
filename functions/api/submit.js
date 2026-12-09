@@ -27,6 +27,8 @@ export async function onRequestPost({ request, env }) {
   const match = week?.matches.find(m => m.home === body.home && m.away === body.away);
   if (!match) return json({ error: 'That match isn’t in the fixtures.' }, 400);
   if (week.date > londonToday()) return json({ error: 'That match hasn’t been played yet.' }, 400);
+  // Scores kept question by question (from the Score page) only count from 9pm on match night, so people can practise with it before then.
+  if (answers && londonNow() < `${week.date}T21:00`) return json({ error: 'Practice run: nothing was sent. Scores can only be submitted from 9pm on match night.' }, 400);
 
   let result;
   try {
@@ -52,3 +54,9 @@ const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+function londonNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
