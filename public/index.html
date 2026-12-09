@@ -232,6 +232,57 @@ form.send { display: grid; gap: 16px }
 }
 .q-link { color: var(--accent); display: inline-flex; vertical-align: middle; margin-left: 6px; padding: 3px; border-radius: 6px }
 .q-link:hover { background: color-mix(in srgb, var(--accent) 15%, transparent) }
+/* Score: record a match question by question. The team going first has the odd questions, the other the evens. */
+.sc-sum { position: sticky; top: var(--top-h, 80px); z-index: 4; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.08) }
+.sc-tot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 2.2em); gap: 4px 4px; align-items: center; font-variant-numeric: tabular-nums }
+.sc-tot .h { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; text-align: center }
+.sc-tot .t { font-weight: 700; display: block; min-width: 0; line-height: 1.25; color: var(--ta) }
+.sc-tot .t.b { color: var(--tb) }
+.sc-tot .t span { white-space: normal !important; margin-right: 6px }
+.sc-tot .t .oe { display: inline-block; vertical-align: 2px; white-space: nowrap }
+.sc-tot .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.sc-tot .n { text-align: center; align-self: center; font: 600 1.05rem var(--font-display) }
+.sc-tot .n.all { font-size: 1.35rem; font-weight: 800 }
+.sc-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--ta) }
+.sc-dot.b { background: var(--tb) }
+.sc-sum > * { min-width: 0 }
+.sc-top { display: flex; gap: 10px; align-items: center }
+.sc-top .sc-tot { flex: 1; min-width: 0 }
+.sc-clear { min-height: 36px; padding: 6px 10px; font-size: .9rem; flex: none }
+.sc-tot .oe { font: 700 .68rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px; flex: none; color: var(--ta); background: var(--ta-soft); overflow: visible }
+.sc-tot .oe.b { color: var(--tb); background: var(--tb-soft) }
+.sc-send { display: flex; gap: 8px; align-items: center }
+.sc-send input { flex: 1; min-width: 0; min-height: 38px; padding: 6px 10px }
+.sc-send .btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; flex: none }
+.sc-prog { font-size: .9rem; color: var(--muted) }
+#view-score { --ta: #0a8a73; --ta-soft: #d6f6ee; --tb: #1f5f9e; --tb-soft: #dce8f5 }
+:root[data-theme="dark"] #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f } }
+.sc-firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.sc-firsts button, .sc-q .opts button { font: 600 .95rem/1.15 var(--font-body); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 10px 8px; min-height: 46px; cursor: pointer }
+.sc-firsts button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn) }
+.sc-firsts button:disabled { cursor: not-allowed }
+.sc-firsts button:disabled:not([aria-pressed="true"]) { opacity: .45 }
+.sc-half { margin: 10px 0 0; background: var(--head); color: var(--head-ink); border-radius: 10px; padding: 10px 12px; text-align: center; border-bottom: 3px solid var(--brand) }
+.sc-half h3 { font: 700 1.2rem/1.2 var(--font-display); letter-spacing: .02em }
+.sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.sc-q { border: 1px solid var(--line); border-left: 6px solid var(--ta); border-radius: 10px; padding: 8px 10px 10px; display: grid; gap: 8px; background: var(--surface); scroll-margin-top: calc(var(--top-h, 80px) + 150px) }
+.sc-q.b { border-left-color: var(--tb) }
+.sc-q .who { display: flex; align-items: center; gap: 8px; font-size: .92rem }
+.sc-q .num { font: 800 1.25rem/1 var(--font-display); min-width: 1.6em; font-variant-numeric: tabular-nums }
+.sc-q .own { font-weight: 700; color: var(--ta); background: var(--ta-soft); border-radius: 999px; padding: 2px 10px }
+.sc-q.b .own { color: var(--tb); background: var(--tb-soft) }
+.sc-q .opts { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 6px }
+.sc-q .opts button { padding: 8px 6px; font-size: .9rem; overflow-wrap: anywhere }
+.sc-q .opts button.a[aria-pressed="true"] { background: var(--ta); border-color: var(--ta); color: #fff }
+.sc-q .opts button.b[aria-pressed="true"] { background: var(--tb); border-color: var(--tb); color: #fff }
+.sc-q .opts button.x[aria-pressed="true"] { background: var(--muted); border-color: var(--muted); color: var(--surface) }
+:root[data-theme="dark"] .sc-q .opts button.a[aria-pressed="true"], :root[data-theme="dark"] .sc-q .opts button.b[aria-pressed="true"] { color: #03211b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-q .opts button.a[aria-pressed="true"], :root:not([data-theme="light"]) .sc-q .opts button.b[aria-pressed="true"] { color: #03211b } }
+.sc-q.done { opacity: .92 }
+.sc-q.locked { opacity: .45 }
+.sc-q .opts button:disabled { cursor: not-allowed }
+.sc-q.todo-next { box-shadow: 0 0 0 2px var(--accent) }
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 28px }
 footer a { color: inherit }
 .credit a { text-decoration: none; display: inline-flex; align-items: center; gap: 5px }
@@ -321,6 +372,34 @@ footer a { color: inherit }
         <div><button class="btn" type="submit" id="send-btn">Send score</button></div>
       </form>
     </article>
+  </section>
+  <section class="view" id="view-score" hidden>
+    <article class="card" id="sc-setup">
+      <h2>Score a match</h2>
+      <p class="muted" style="margin:0">Keep score question by question. Tap who got each one right, in order. The team going first has the odd questions, the team going second the evens. This phone keeps your scoring if the page closes.</p>
+      <div class="field">
+        <label for="sc-match">Match</label>
+        <select id="sc-match"></select>
+      </div>
+      <div id="sc-ok" class="notice done" hidden></div>
+      <div class="field" id="sc-first-wrap">
+        <span class="label" id="sc-first-label">Which team goes first?</span>
+        <div class="sc-firsts" role="group" aria-labelledby="sc-first-label" id="sc-firsts"></div>
+        <span class="small muted" id="sc-first-lock" hidden>Locked once question 1 is scored.</span>
+      </div>
+    </article>
+    <div id="sc-sheet" hidden>
+      <div class="sc-sum" id="sc-sum">
+        <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div>
+        <span class="sc-prog" id="sc-prog"></span>
+        <div class="sc-send" id="sc-send" hidden>
+          <input id="sc-code" type="text" placeholder="Score code" aria-label="Score code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="button" id="sc-submit">Submit</button>
+        </div>
+        <div id="sc-msg" class="notice" hidden></div>
+      </div>
+      <div id="sc-qs" style="display:grid;gap:8px;margin-top:14px"></div>
+    </div>
   </section>
   <section class="view" id="view-questions" hidden>
     <article class="card">
@@ -473,6 +552,7 @@ footer a { color: inherit }
   <a href="#home" data-app="home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>Home</a>
   <a href="#extras" data-app="extras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Extras</a>
   <a href="#fixtures" data-app="fixtures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg>Fixtures</a>
+  <a href="#score" data-app="score"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Score</a>
   <a href="#send" data-app="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg>Send</a>
   <a href="#settings" data-app="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
 </nav>
@@ -561,6 +641,7 @@ function render() {
 
   renderWeeks();
   fillSendForm();
+  if (route.view === 'score') renderScore();
 }
 
 function renderWeeks() {
@@ -659,6 +740,205 @@ $('send-form').addEventListener('submit', async e => {
     btn.disabled = false; btn.textContent = 'Send score';
   }
 });
+
+/* Score a match, question by question. Saved on the device as it goes (svql-scoring), so a closed page loses nothing.
+   Answers are kept as 'h' (home got it), 'a' (away got it) or 'x' (not answered), so changing who went first keeps them. */
+const SC_KEY = 'svql-scoring';
+const scLoad = () => { try { return JSON.parse(store.get(SC_KEY)) || null } catch { return null } };
+const scSave = st => store.set(SC_KEY, JSON.stringify(st));
+const scId = (w, m) => `${w.week}|${m.home}|${m.away}`;
+let scState = null, scSent = false;
+
+// The matches you can score: this week's (or the next) fixtures, and any played match still without a score.
+function scoreMatches() {
+  const today = todayIso(), out = [];
+  for (const w of league.weeks) {
+    const isNext = w.week === league.nextWeek;
+    if (!isNext && !(w.date <= today && w.matches.some(m => !m.played))) continue;
+    w.matches.forEach(m => { if (isNext || !m.played) out.push({ w, m }); });
+  }
+  return out;
+}
+
+function renderScore() {
+  const list = scoreMatches();
+  const sel = $('sc-match');
+  if (!list.length) {
+    sel.innerHTML = '<option value="">No matches to score</option>';
+    $('sc-first-wrap').hidden = true; $('sc-sheet').hidden = true;
+    return;
+  }
+  const saved = scLoad();
+  const want = sel.value || (saved && saved.id) || '';
+  const team = myTeam();
+  const weeks = [...new Set(list.map(x => x.w))];
+  sel.innerHTML = '<option value="">Choose the match…</option>' + weeks.map(w => `<optgroup label="Week ${w.week} · ${day(w.date)}">` +
+    list.filter(x => x.w === w).map(({ w, m }) => `<option value="${esc(scId(w, m))}">${esc(m.home)} v ${esc(m.away)}${m.played ? ` (${m.homeScore}–${m.awayScore} sent)` : ''}</option>`).join('') + '</optgroup>').join('');
+  const mine = list.find(x => x.w.week === league.nextWeek && (x.m.home === team || x.m.away === team));
+  sel.value = list.some(x => scId(x.w, x.m) === want) ? want : (mine && !scSent ? scId(mine.w, mine.m) : '');
+  scPick(false);
+}
+
+function scCurrent() {
+  const id = $('sc-match').value;
+  return scoreMatches().find(x => scId(x.w, x.m) === id) || null;
+}
+
+function scPick(changed) {
+  const cur = scCurrent();
+  $('sc-first-wrap').hidden = !cur;
+  if (!cur) { $('sc-sheet').hidden = true; return; }
+  const id = scId(cur.w, cur.m);
+  const saved = scLoad();
+  if (saved && saved.id === id) scState = saved;
+  else {
+    if (changed && saved && saved.a.some(Boolean) && !confirm(`You’ve started scoring ${saved.id.split('|').slice(1).join(' v ')}. Clear that and score this match instead?`)) {
+      $('sc-match').value = saved.id; return scPick(false);
+    }
+    scState = { id, first: null, a: Array(60).fill(null) };
+    if (changed) scSave(scState);
+  }
+  $('sc-firsts').innerHTML = ['Home', 'Away'].map(side => `<button type="button" data-first="${side}" aria-pressed="${scState.first === side}">${esc(side === 'Home' ? cur.m.home : cur.m.away)}</button>`).join('');
+  $('sc-msg').hidden = true;
+  scDraw();
+}
+
+// Team "a" goes first (odd questions), team "b" second (evens).
+function scTeams() {
+  const { m } = scCurrent();
+  return scState.first === 'Away' ? { a: m.away, b: m.home, aKey: 'a', bKey: 'h' } : { a: m.home, b: m.away, aKey: 'h', bKey: 'a' };
+}
+
+function scTotals() {
+  const t = scTeams(), half = (from, to, k) => scState.a.slice(from, to).filter(v => v === k).length;
+  return { t, a1: half(0, 30, t.aKey), b1: half(0, 30, t.bKey), a2: half(30, 60, t.aKey), b2: half(30, 60, t.bKey) };
+}
+
+function scDraw() {
+  if (!scState.first) { $('sc-sheet').hidden = true; $('sc-first-lock').hidden = true; $('sc-setup').hidden = false; return; }
+  $('sc-sheet').hidden = false;
+  const t = scTeams();
+  const row = i => {
+    const v = scState.a[i], odd = i % 2 === 0, owner = odd ? t.a : t.b;
+    const btn = (key, cls, label) => `<button type="button" class="${cls}" data-q="${i}" data-v="${key}" aria-pressed="${v === key}">${esc(label)}</button>`;
+    return `<li class="sc-q${odd ? '' : ' b'}${v ? ' done' : ''}" id="sc-q${i}">
+      <div class="who"><span class="num">${i + 1}</span><span class="own">${esc(owner)}${/s$/i.test(owner) ? '’' : '’s'} question</span></div>
+      <div class="opts" role="group" aria-label="Question ${i + 1}: who got it right?">${btn(t.aKey, 'a', t.a)}${btn(t.bKey, 'b', t.b)}${btn('x', 'x', 'Not answered')}</div></li>`;
+  };
+  const half = (n, from) => `<div class="sc-half"><h3>${n === 1 ? 'First' : 'Second'} Half</h3></div>
+    <ol class="sc-list">${Array.from({ length: 30 }, (_, k) => row(from + k)).join('')}</ol>`;
+  $('sc-qs').innerHTML = half(1, 0) + half(2, 30);
+  scTotalsDraw();
+}
+
+function scTotalsDraw() {
+  const { t, a1, b1, a2, b2 } = scTotals();
+  const name = (n, cls) => `<span class="t ${cls}"><span>${esc(n)}</span><b class="oe ${cls}">${cls === 'a' ? 'Odds' : 'Evens'}</b></span>`;
+  $('sc-tot').innerHTML = `<span></span><span class="h" title="First half">1st</span><span class="h" title="Second half">2nd</span><span class="h">Total</span>
+    ${name(t.a, 'a')}<span class="n">${a1}</span><span class="n">${a2}</span><span class="n all">${a1 + a2}</span>
+    ${name(t.b, 'b')}<span class="n">${b1}</span><span class="n">${b2}</span><span class="n all">${b1 + b2}</span>`;
+  const done = scState.a.filter(Boolean).length;
+  $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
+  $('sc-send').hidden = done < 60;
+  // Who goes first is locked in once question 1 has been scored.
+  const locked1 = scState.a.some(Boolean);
+  $('sc-firsts').querySelectorAll('button').forEach(b => { b.disabled = locked1; });
+  $('sc-first-lock').hidden = !locked1;
+  // Once scoring starts the setup box goes, to leave room for the questions.
+  $('sc-setup').hidden = locked1;
+  // Questions go in order: a question can't be scored until the one before it has an answer.
+  const next = scState.a.findIndex(v => !v);
+  document.querySelectorAll('.sc-q').forEach((li, i) => {
+    const locked = next >= 0 && i > next;
+    li.classList.toggle('todo-next', i === next);
+    li.classList.toggle('locked', locked);
+    li.querySelectorAll('button').forEach(b => { b.disabled = locked; });
+  });
+}
+
+// Scroll so a question sits in the middle of the space between the totals and the nav bar
+// (the browser stops at the top and bottom of the page, so the first and last few stay put).
+function scCentre(i, instant) {
+  const el = $('sc-q' + i);
+  if (!el) return;
+  const top = $('sc-sum').getBoundingClientRect().bottom, bottom = $('app-bar').getBoundingClientRect().top;
+  const r = el.getBoundingClientRect();
+  const y = scrollY + r.top + r.height / 2 - (top + (bottom - top) / 2);
+  scrollTo({ top: Math.max(0, y), behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+$('sc-match').addEventListener('change', () => { $('sc-ok').hidden = true; scSent = false; scPick(true); });
+$('sc-firsts').addEventListener('click', e => {
+  const b = e.target.closest('button[data-first]');
+  if (!b || scState.a.some(Boolean)) return;
+  scState.first = b.dataset.first; scSave(scState);
+  $('sc-firsts').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  scDraw();
+});
+$('sc-qs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-q]');
+  if (!b) return;
+  const i = Number(b.dataset.q);
+  if (i > 0 && !scState.a[i - 1]) return;
+  const wasNext = !scState.a[i];
+  // Tapping the chosen answer again clears it, but only for the last one answered, so there are never gaps.
+  if (scState.a[i] === b.dataset.v) { if (scState.a[i + 1]) return; scState.a[i] = null; }
+  else scState.a[i] = b.dataset.v;
+  scSave(scState);
+  const li = $('sc-q' + i);
+  li.classList.toggle('done', !!scState.a[i]);
+  li.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === scState.a[i]));
+  const hadSetup = !$('sc-setup').hidden;
+  scTotalsDraw();
+  if (wasNext && scState.a[i] && i < 59) scCentre(i + 1, hadSetup);
+  else if (hadSetup && $('sc-setup').hidden) scCentre(i, true);
+});
+$('sc-reset').addEventListener('click', () => {
+  if (!confirm('Clear every answer for this match and start again?')) return;
+  scState.a = Array(60).fill(null); scSave(scState); scDraw(); scrollTo(0, 0);
+});
+$('sc-code').value = store.get('svql-code') || '';
+$('sc-submit').addEventListener('click', async () => {
+  const msg = $('sc-msg');
+  const show = (text, kind) => { msg.hidden = false; msg.className = 'notice ' + kind; msg.textContent = text; };
+  const cur = scCurrent();
+  if (!cur || !scState.first) return show('Pick the match and which team goes first.', 'error');
+  const { a1, b1, a2, b2, t } = scTotals();
+  const homeScore = t.aKey === 'h' ? a1 + a2 : b1 + b2, awayScore = t.aKey === 'h' ? b1 + b2 : a1 + a2;
+  const { w, m } = cur;
+  if (w.date > todayIso()) return show(`You can submit this on match night, ${longDay(w.date)}. Your scoring is saved on this phone till then.`, 'error');
+  const code = ($('sc-code').value || store.get('svql-code') || '').trim();
+  if (!code) { $('sc-code').focus(); return show('Enter the score code.', 'error'); }
+  if (m.played && !confirm(`${m.home} v ${m.away} already shows ${m.homeScore}–${m.awayScore}. Replace it with ${homeScore}–${awayScore}?`)) return;
+  if (!m.played && !confirm(`Submit ${m.home} ${homeScore} – ${awayScore} ${m.away}?`)) return;
+  const btn = $('sc-submit');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const res = await fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ week: w.week, home: m.home, away: m.away, homeScore, awayScore, wentFirst: scState.first, code }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      if (res.status === 403) { store.set('svql-code', ''); $('sc-code').value = ''; }
+      throw new Error(data.error || 'The score didn’t send. Please try again.');
+    }
+    store.set('svql-code', code);
+    store.set(SC_KEY, '');
+    msg.hidden = true;
+    $('sc-ok').hidden = false;
+    $('sc-ok').textContent = `Thanks. ${m.home} ${homeScore} – ${awayScore} ${m.away} is in the league sheet.`;
+    $('sc-match').value = ''; scSent = true;
+    await load(true);
+  } catch (err) {
+    show(err.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Submit';
+  }
+});
+// Keep the running totals just under the sticky header.
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', e.target.offsetHeight + 'px')).observe(document.querySelector('header.top'));
 
 /* Home panels: which show, in what order, compact or full (saved on the device) */
 const HOME_PANELS = [
@@ -879,9 +1159,10 @@ async function showSearch(weeks) {
 
 function route() {
   const [name, arg] = (location.hash || '#home').slice(1).split('/');
-  const view = ['home', 'table', 'fixtures', 'send', 'questions', 'rules', 'join', 'extras', 'settings'].includes(name) ? name : 'home';
+  const view = ['home', 'table', 'fixtures', 'score', 'send', 'questions', 'rules', 'join', 'extras', 'settings'].includes(name) ? name : 'home';
   if (view === 'questions' && league) renderQuestions(Number(arg));
   if (view === 'settings') renderSettings();
+  if (view === 'score' && league) renderScore();
   // These pages don't need the league sheet, so they show even if it hasn't loaded.
   const plain = ['join', 'rules', 'extras', 'settings'].includes(view);
   if (view !== route.view) { route.view = view; scrollTo(0, 0); }
