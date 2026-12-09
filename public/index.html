@@ -253,7 +253,9 @@ form.send { display: grid; gap: 16px }
 .sc-count { font: 700 1rem var(--font-display); font-variant-numeric: tabular-nums; color: var(--muted) }
 /* Simple question timer: seconds only, amber from 20, red from 30. */
 .sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px }
-.sc-secs { font: 800 1.9rem/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: center; color: var(--ink) }
+.sc-secs { font: 800 1.7rem/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg) }
+.sc-secs.amber { border-color: #d98a00 }
+.sc-secs.red { border-color: var(--loss) }
 .sc-secs.amber { color: #d98a00 }
 .sc-secs.red { color: var(--loss) }
 .sc-timer .btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; min-width: 5.2em }
@@ -434,7 +436,7 @@ footer a { color: inherit }
       <div class="sc-sum" id="sc-sum">
         <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><div class="sc-side"><span class="sc-count" id="sc-prog" aria-label="Questions answered"></span><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div></div>
         <div class="sc-timer">
-          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds">0</span>
+          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds">0.0</span>
           <button class="btn" type="button" id="tm-go">Start</button>
           <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
           <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
@@ -996,7 +998,8 @@ $('sc-submit').addEventListener('click', async () => {
 });
 /* Question timer on the Score page: counts seconds; amber at 20 (one beep), red at 30 (a run of beeps, a home-made
    end-of-time signal synthesised in the browser, not a recording). Sound on/off is kept on the phone (svql-sound). */
-const tm = { secs: 0, id: null, ctx: null };
+const tm = { ms: 0, from: 0, id: null, ctx: null };
+const tmNow = () => tm.ms + (tm.id ? performance.now() - tm.from : 0);
 const SPEAKER_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const SPEAKER_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
 const soundOn = () => store.get('svql-sound') !== 'off';
@@ -1016,29 +1019,32 @@ function tmBeep(times, freq, len, gap) {
   }
 }
 function tmDraw() {
-  const el = $('tm-secs');
-  el.textContent = tm.secs;
-  el.classList.toggle('amber', tm.secs >= 20 && tm.secs < 30);
-  el.classList.toggle('red', tm.secs >= 30);
+  const el = $('tm-secs'), secs = tmNow() / 1000;
+  el.textContent = (Math.floor(secs * 10) / 10).toFixed(1);
+  el.classList.toggle('amber', secs >= 20 && secs < 30);
+  el.classList.toggle('red', secs >= 30);
   $('tm-go').textContent = tm.id ? 'Stop' : 'Start';
-  $('tm-reset').disabled = !!tm.id || tm.secs === 0;
+  $('tm-reset').disabled = !!tm.id || tm.ms === 0;
 }
+// Beeps as the time passes 20 and 30 seconds.
 function tmTick() {
-  tm.secs++;
-  if (tm.secs === 20) tmBeep(1, 880, 0.25, 0);
-  if (tm.secs === 30) tmBeep(5, 660, 0.32, 0.12);
+  const before = tm.last || 0, now = tmNow();
+  if (before < 20000 && now >= 20000) tmBeep(1, 880, 0.25, 0);
+  if (before < 30000 && now >= 30000) tmBeep(5, 660, 0.32, 0.12);
+  tm.last = now;
   tmDraw();
 }
 $('tm-go').addEventListener('click', () => {
-  if (tm.id) { clearInterval(tm.id); tm.id = null; }
+  if (tm.id) { tm.ms = tmNow(); clearInterval(tm.id); tm.id = null; }
   else {
     // Browsers only allow sound after a tap, so set it up here.
     try { tm.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); tm.ctx.resume?.(); } catch {}
-    tm.id = setInterval(tmTick, 1000);
+    tm.from = performance.now(); tm.last = tm.ms;
+    tm.id = setInterval(tmTick, 50);
   }
   tmDraw();
 });
-$('tm-reset').addEventListener('click', () => { if (tm.id) return; tm.secs = 0; tmDraw(); });
+$('tm-reset').addEventListener('click', () => { if (tm.id) return; tm.ms = 0; tm.last = 0; tmDraw(); });
 $('tm-sound').addEventListener('click', () => { store.set('svql-sound', soundOn() ? 'off' : 'on'); tmSoundDraw(); });
 tmSoundDraw(); tmDraw();
 
