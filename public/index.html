@@ -258,7 +258,11 @@ form.send { display: grid; gap: 16px }
 #view-score { --ta: #0a8a73; --ta-soft: #d6f6ee; --tb: #1f5f9e; --tb-soft: #dce8f5 }
 :root[data-theme="dark"] #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f } }
-.sc-firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.sc-firsts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px }
+.sc-firsts .btn { min-height: 46px; padding: 8px 14px; white-space: nowrap; background: var(--accent); border-color: var(--accent); color: #fff }
+:root[data-theme="dark"] .sc-firsts .btn { color: #03211b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-firsts .btn { color: #03211b } }
+.sc-firsts .btn:disabled { opacity: .4; cursor: default }
 .sc-firsts button, .sc-q .opts button { font: 600 .95rem/1.15 var(--font-body); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 10px 8px; min-height: 46px; cursor: pointer }
 .sc-firsts button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn) }
 .sc-firsts button:disabled { cursor: not-allowed }
@@ -281,6 +285,28 @@ form.send { display: grid; gap: 16px }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-q .opts button.a[aria-pressed="true"], :root:not([data-theme="light"]) .sc-q .opts button.b[aria-pressed="true"] { color: #03211b } }
 .sc-q.done { opacity: .92 }
 .sc-q.locked { opacity: .45 }
+.sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
+.sc-hist li { border-top: 1px solid var(--line) }
+.sc-hist li:first-child { border-top: 0 }
+.sc-hist a { display: grid; grid-template-columns: 5.6em 1fr auto; gap: 10px; align-items: center; padding: 10px 0; color: inherit; text-decoration: none }
+.sc-hist .d { color: var(--muted); font-size: .9rem }
+.sc-hist .s { font: 600 1rem var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent) }
+#view-scored { --ta: #0a8a73; --ta-soft: #d6f6ee; --tb: #1f5f9e; --tb-soft: #dce8f5 }
+:root[data-theme="dark"] #view-scored { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-scored { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f } }
+.sv-q { border: 1px solid var(--line); border-left: 6px solid var(--ta); border-radius: 10px; padding: 8px 10px; display: grid; grid-template-columns: 2em 1fr; gap: 4px 8px; background: var(--surface) }
+.sv-q.b { border-left-color: var(--tb) }
+.sv-q .num { font: 800 1.15rem/1.2 var(--font-display); font-variant-numeric: tabular-nums }
+.sv-q .qq { margin: 0 }
+.sv-q .qa { margin: 0; font-weight: 600; color: var(--accent) }
+.sv-q .qa u { text-decoration-thickness: 2px; text-underline-offset: 3px }
+.sv-q .who { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem }
+.sv-got { font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; background: var(--ta) }
+.sv-got.b { background: var(--tb) }
+.sv-got.x { background: var(--muted); color: var(--surface) }
+:root[data-theme="dark"] .sv-got.a, :root[data-theme="dark"] .sv-got.b { color: #03211b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sv-got.a, :root:not([data-theme="light"]) .sv-got.b { color: #03211b } }
+.sv-own { color: var(--muted) }
 .sc-q .opts button:disabled { cursor: not-allowed }
 .sc-q.todo-next { box-shadow: 0 0 0 2px var(--accent) }
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding-bottom: 28px }
@@ -385,8 +411,12 @@ footer a { color: inherit }
       <div class="field" id="sc-first-wrap">
         <span class="label" id="sc-first-label">Which team goes first?</span>
         <div class="sc-firsts" role="group" aria-labelledby="sc-first-label" id="sc-firsts"></div>
-        <span class="small muted" id="sc-first-lock" hidden>Locked once question 1 is scored.</span>
       </div>
+    </article>
+    <article class="card" id="sc-history" hidden>
+      <h2>Scored matches</h2>
+      <p class="muted small" style="margin:0">Matches scored question by question. Tap one to see who got each question; the questions themselves show once they’re on the site.</p>
+      <ul class="sc-hist" id="sc-hist"></ul>
     </article>
     <div id="sc-sheet" hidden>
       <div class="sc-sum" id="sc-sum">
@@ -400,6 +430,10 @@ footer a { color: inherit }
       </div>
       <div id="sc-qs" style="display:grid;gap:8px;margin-top:14px"></div>
     </div>
+  </section>
+  <section class="view" id="view-scored" hidden>
+    <p style="margin:0"><a href="#score" class="small" style="color:var(--accent);font-weight:600">← Score</a></p>
+    <div id="sv-body" style="display:grid;gap:12px"></div>
   </section>
   <section class="view" id="view-questions" hidden>
     <article class="card">
@@ -787,7 +821,7 @@ function scCurrent() {
 function scPick(changed) {
   const cur = scCurrent();
   $('sc-first-wrap').hidden = !cur;
-  if (!cur) { $('sc-sheet').hidden = true; return; }
+  if (!cur) { $('sc-sheet').hidden = true; $('sc-setup').hidden = false; scHistory(); return; }
   const id = scId(cur.w, cur.m);
   const saved = scLoad();
   if (saved && saved.id === id) scState = saved;
@@ -798,7 +832,8 @@ function scPick(changed) {
     scState = { id, first: null, a: Array(60).fill(null) };
     if (changed) scSave(scState);
   }
-  $('sc-firsts').innerHTML = ['Home', 'Away'].map(side => `<button type="button" data-first="${side}" aria-pressed="${scState.first === side}">${esc(side === 'Home' ? cur.m.home : cur.m.away)}</button>`).join('');
+  $('sc-firsts').innerHTML = ['Home', 'Away'].map(side => `<button type="button" data-first="${side}" aria-pressed="${scState.first === side}">${esc(side === 'Home' ? cur.m.home : cur.m.away)}</button>`).join('')
+    + `<button type="button" class="btn" id="sc-start"${scState.first ? '' : ' disabled'}>Start Quiz</button>`;
   $('sc-msg').hidden = true;
   scDraw();
 }
@@ -814,8 +849,13 @@ function scTotals() {
   return { t, a1: half(0, 30, t.aKey), b1: half(0, 30, t.bKey), a2: half(30, 60, t.aKey), b2: half(30, 60, t.bKey) };
 }
 
+// Scoring starts with the Start Quiz button: that locks in who goes first and hides the setup box.
+const scStarted = () => !!(scState && scState.first && (scState.started || scState.a.some(Boolean)));
+
 function scDraw() {
-  if (!scState.first) { $('sc-sheet').hidden = true; $('sc-first-lock').hidden = true; $('sc-setup').hidden = false; return; }
+  $('sc-setup').hidden = scStarted();
+  if (!scStarted()) { $('sc-sheet').hidden = true; scHistory(); return; }
+  $('sc-history').hidden = true;
   $('sc-sheet').hidden = false;
   const t = scTeams();
   const row = i => {
@@ -840,12 +880,6 @@ function scTotalsDraw() {
   const done = scState.a.filter(Boolean).length;
   $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
   $('sc-send').hidden = done < 60;
-  // Who goes first is locked in once question 1 has been scored.
-  const locked1 = scState.a.some(Boolean);
-  $('sc-firsts').querySelectorAll('button').forEach(b => { b.disabled = locked1; });
-  $('sc-first-lock').hidden = !locked1;
-  // Once scoring starts the setup box goes, to leave room for the questions.
-  $('sc-setup').hidden = locked1;
   // Questions go in order: a question can't be scored until the one before it has an answer.
   const next = scState.a.findIndex(v => !v);
   document.querySelectorAll('.sc-q').forEach((li, i) => {
@@ -870,10 +904,15 @@ function scCentre(i, instant) {
 $('sc-match').addEventListener('change', () => { $('sc-ok').hidden = true; scSent = false; scPick(true); });
 $('sc-firsts').addEventListener('click', e => {
   const b = e.target.closest('button[data-first]');
-  if (!b || scState.a.some(Boolean)) return;
+  if (e.target.closest('#sc-start')) {
+    if (!scState.first) return;
+    scState.started = true; scSave(scState); scDraw(); scrollTo(0, 0);
+    return;
+  }
+  if (!b || scStarted()) return;
   scState.first = b.dataset.first; scSave(scState);
-  $('sc-firsts').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  scDraw();
+  $('sc-firsts').querySelectorAll('button[data-first]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('sc-start').disabled = false;
 });
 $('sc-qs').addEventListener('click', e => {
   const b = e.target.closest('button[data-q]');
@@ -888,14 +927,12 @@ $('sc-qs').addEventListener('click', e => {
   const li = $('sc-q' + i);
   li.classList.toggle('done', !!scState.a[i]);
   li.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === scState.a[i]));
-  const hadSetup = !$('sc-setup').hidden;
   scTotalsDraw();
-  if (wasNext && scState.a[i] && i < 59) scCentre(i + 1, hadSetup);
-  else if (hadSetup && $('sc-setup').hidden) scCentre(i, true);
+  if (wasNext && scState.a[i] && i < 59) scCentre(i + 1);
 });
 $('sc-reset').addEventListener('click', () => {
-  if (!confirm('Clear every answer for this match and start again?')) return;
-  scState.a = Array(60).fill(null); scSave(scState); scDraw(); scrollTo(0, 0);
+  if (!confirm('Clear every answer for this match and go back to the start?')) return;
+  scState.a = Array(60).fill(null); scState.started = false; scSave(scState); scPick(false); scrollTo(0, 0);
 });
 $('sc-code').value = store.get('svql-code') || '';
 $('sc-submit').addEventListener('click', async () => {
@@ -917,7 +954,7 @@ $('sc-submit').addEventListener('click', async () => {
     const res = await fetch('/api/submit', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ week: w.week, home: m.home, away: m.away, homeScore, awayScore, wentFirst: scState.first, code }),
+      body: JSON.stringify({ week: w.week, home: m.home, away: m.away, homeScore, awayScore, wentFirst: scState.first, answers: scState.a.join(''), code }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
@@ -925,12 +962,17 @@ $('sc-submit').addEventListener('click', async () => {
       throw new Error(data.error || 'The score didn’t send. Please try again.');
     }
     store.set('svql-code', code);
+    // Keep who got each question: on this phone straight away, and in the sheet (Match Answers tab) for everyone.
+    scKeep({ tab: w.tab, home: m.home, away: m.away, first: scState.first, answers: scState.a.join('') });
     store.set(SC_KEY, '');
     msg.hidden = true;
     $('sc-ok').hidden = false;
     $('sc-ok').textContent = `Thanks. ${m.home} ${homeScore} – ${awayScore} ${m.away} is in the league sheet.`;
     $('sc-match').value = ''; scSent = true;
+    svJustSent = `${m.home} ${homeScore} – ${awayScore} ${m.away} is in the league sheet.`;
+    location.hash = `#scored/${w.week}/${w.matches.indexOf(m)}`;
     await load(true);
+    scAnswersLoad(true);
   } catch (err) {
     show(err.message, 'error');
   } finally {
@@ -939,6 +981,68 @@ $('sc-submit').addEventListener('click', async () => {
 });
 // Keep the running totals just under the sticky header.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', e.target.offsetHeight + 'px')).observe(document.querySelector('header.top'));
+
+/* Scored matches: who got each question, kept after a match is submitted from the Score page.
+   They come from the sheet's Match Answers tab (/api/answers), plus any kept on this phone (svql-scored). */
+let scRemote = null, svJustSent = '';
+const scLocal = () => { try { return JSON.parse(store.get('svql-scored')) || {} } catch { return {} } };
+function scKeep(r) { const all = scLocal(); all[`${r.tab}|${r.home}|${r.away}`] = r; store.set('svql-scored', JSON.stringify(all)); }
+async function scAnswersLoad(fresh) {
+  scRemote = await fetch('/api/answers' + (fresh ? '?fresh=1' : '')).then(r => r.ok ? r.json() : { matches: [] }).then(j => j.matches || []).catch(() => []);
+  if (route.view === 'score') scHistory();
+  if (route.view === 'scored') renderScored();
+}
+// Every scored match, newest week first, each with its week and fixture from the league.
+function scoredMatches() {
+  if (!league) return [];
+  const all = { ...scLocal() };
+  for (const r of scRemote || []) all[`${r.tab}|${r.home}|${r.away}`] = r;
+  return Object.values(all).map(r => {
+    const w = league.weeks.find(w => w.tab === r.tab);
+    const i = w ? w.matches.findIndex(m => m.home === r.home && m.away === r.away) : -1;
+    return i < 0 ? null : { ...r, w, m: w.matches[i], i };
+  }).filter(Boolean).sort((x, y) => y.w.week - x.w.week || x.i - y.i);
+}
+function scHistory() {
+  const list = scoredMatches();
+  $('sc-history').hidden = !list.length || $('sc-setup').hidden;
+  const count = (r, k) => [...r.answers].filter(c => c === k).length;
+  $('sc-hist').innerHTML = list.map(r => `<li><a href="#scored/${r.w.week}/${r.i}"><span class="d">Week ${r.w.week} · ${day(r.w.date).replace(/^\w+ /, '')}</span><span>${esc(r.m.home)} v ${esc(r.m.away)}</span><span class="s">${count(r, 'h')}–${count(r, 'a')}</span></a></li>`).join('');
+}
+
+async function renderScored() {
+  const [, wk, idx] = location.hash.slice(1).split('/');
+  const r = scoredMatches().find(r => r.w.week === Number(wk) && r.i === Number(idx));
+  const body = $('sv-body');
+  if (!r) { body.innerHTML = `<div class="notice">${scRemote ? 'That match hasn’t been scored question by question.' : 'Loading…'}</div>`; return; }
+  const { w, m } = r;
+  // Team "a" went first (odd questions), as on the Score page.
+  const t = r.first === 'Away' ? { a: m.away, b: m.home, aKey: 'a', bKey: 'h' } : { a: m.home, b: m.away, aKey: 'h', bKey: 'a' };
+  const n = (from, to, k) => [...r.answers.slice(from, to)].filter(c => c === k).length;
+  const a1 = n(0, 30, t.aKey), b1 = n(0, 30, t.bKey), a2 = n(30, 60, t.aKey), b2 = n(30, 60, t.bKey);
+  const name = (nm, cls) => `<span class="t ${cls}"><span>${esc(nm)}</span><b class="oe ${cls}">${cls === 'a' ? 'Odds' : 'Evens'}</b></span>`;
+  const head = `${svJustSent ? `<div class="notice done">Thanks. ${esc(svJustSent)}</div>` : ''}
+    <article class="card"><div><span class="pill">Week ${w.week} · ${longDay(w.date)}</span><h2>${esc(m.home)} v ${esc(m.away)}</h2></div>
+    <div class="sc-tot"><span></span><span class="h">1st</span><span class="h">2nd</span><span class="h">Total</span>
+      ${name(t.a, 'a')}<span class="n">${a1}</span><span class="n">${a2}</span><span class="n all">${a1 + a2}</span>
+      ${name(t.b, 'b')}<span class="n">${b1}</span><span class="n">${b2}</span><span class="n all">${b1 + b2}</span></div></article>`;
+  const url = questionsFor(w);
+  const set = url ? await loadSet(w) : null;
+  const qs = {};
+  for (const h of set?.halves || []) for (const q of h.questions || []) qs[q.n] = q;
+  const note = url ? (set ? '' : '<p class="muted" style="margin:0">Couldn’t load the questions just now.</p>')
+    : '<p class="muted" style="margin:0">The questions show here once they’re on the site.</p>';
+  const row = i => {
+    const v = r.answers[i], odd = i % 2 === 0, owner = odd ? t.a : t.b, q = qs[i + 1];
+    const got = v === 'x' ? '<span class="sv-got x">Not answered</span>'
+      : `<span class="sv-got ${v === t.aKey ? 'a' : 'b'}">${esc(v === 'h' ? m.home : m.away)}</span>`;
+    return `<li class="sv-q${odd ? '' : ' b'}"><span class="num">${i + 1}</span>${q ? `<div><p class="qq">${esc(q.q)}</p><p class="qa">${underline(esc(q.a), q.u)}</p></div>` : ''}
+      <div class="who">${got}<span class="sv-own">${esc(owner)}${/s$/i.test(owner) ? '’' : '’s'} question</span></div></li>`;
+  };
+  const half = (title, from) => `<div class="sc-half"><h3>${title}</h3></div><ol class="sc-list">${Array.from({ length: 30 }, (_, k) => row(from + k)).join('')}</ol>`;
+  if (location.hash.slice(1).split('/')[0] !== 'scored') return;
+  body.innerHTML = head + note + half('First Half', 0) + half('Second Half', 30);
+}
 
 /* Home panels: which show, in what order, compact or full (saved on the device) */
 const HOME_PANELS = [
@@ -1159,17 +1263,19 @@ async function showSearch(weeks) {
 
 function route() {
   const [name, arg] = (location.hash || '#home').slice(1).split('/');
-  const view = ['home', 'table', 'fixtures', 'score', 'send', 'questions', 'rules', 'join', 'extras', 'settings'].includes(name) ? name : 'home';
+  const view = ['home', 'table', 'fixtures', 'score', 'scored', 'send', 'questions', 'rules', 'join', 'extras', 'settings'].includes(name) ? name : 'home';
   if (view === 'questions' && league) renderQuestions(Number(arg));
   if (view === 'settings') renderSettings();
   if (view === 'score' && league) renderScore();
+  if ((view === 'score' || view === 'scored') && league) { if (scRemote === null) { scRemote = undefined; scAnswersLoad(); } scHistory(); }
+  if (view === 'scored' && league) renderScored();
   // These pages don't need the league sheet, so they show even if it hasn't loaded.
   const plain = ['join', 'rules', 'extras', 'settings'].includes(view);
-  if (view !== route.view) { route.view = view; scrollTo(0, 0); }
+  if (view !== route.view) { route.view = view; scrollTo(0, 0); if (view !== 'scored') svJustSent = ''; }
   document.querySelectorAll('section.view').forEach(s => { s.hidden = s.id !== 'view-' + view || (!league && !plain); });
   if (plain) $('status').hidden = true; else if (!league) $('status').hidden = false;
   // The table, Questions, Rules and Join live under Extras.
-  const tab = { table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
+  const tab = { scored: 'score', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
   document.querySelectorAll('#app-bar a').forEach(a => { if (a.dataset.app === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'fixtures' && league && !route.scrolled) {
     route.scrolled = true;

@@ -11,6 +11,7 @@ It runs on Cloudflare Pages. The Google Sheet stays in charge: the site reads it
 | `public/index.html` | The whole website. Pages are picked from the bar at the foot of the screen (Home, Extras, Fixtures, Send, Settings); the League table, Questions, Rules, the Scoresheet download and Join are under Extras. |
 | `functions/api/league.js` | `GET /api/league`: reads the All Scores and Questions tabs and works out the table, weeks, next game and last results. |
 | `functions/api/submit.js` | `POST /api/submit`: checks a score and passes it to the Apps Script in the sheet. |
+| `functions/api/answers.js` | `GET /api/answers`: matches scored question by question, from the sheet's Match Answers tab. |
 | `lib/league.js` | How the sheet is read and the table is worked out (2 for a win, 1 for a draw; level teams split by quiz points scored, as in the sheet). |
 | `apps-script/Code.gs` | The small script that lives in the Google Sheet and writes scores into the week tabs. |
 | `test/` | Checks against a copy of the sheet after week 1. Run with `npm test`. |
@@ -24,7 +25,7 @@ The sheet must stay shared as **Anyone with the link can view**, which is how th
 
 ### What the site writes
 
-When someone sends a score, the Apps Script finds that week's tab (named like `08-10-2026`), finds the row for the match, and fills in the home score (B), the away score (C) and who went first (H, `Home` or `Away`). All Scores and the table then update on their own. If that match's score cells on All Scores have been typed over, the script puts their links to the week tab back, so a score sent from the site always shows up. Every score sent is also listed on a **Website Results** tab, with who sent it and what the score was before.
+When someone sends a score, the Apps Script finds that week's tab (named like `08-10-2026`), finds the row for the match, and fills in the home score (B), the away score (C) and who went first (H, `Home` or `Away`). All Scores and the table then update on their own. If that match's score cells on All Scores have been typed over, the script puts their links to the week tab back, so a score sent from the site always shows up. Every score sent is also listed on a **Website Results** tab, with who sent it and what the score was before. A match kept on the site's **Score** page also gets one row on a **Match Answers** tab (who got each of the 60 questions: `h` home, `a` away, `x` not answered); the site reads that tab through `/api/answers` to show scored matches question by question.
 
 ## One-time setup
 

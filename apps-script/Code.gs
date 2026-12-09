@@ -9,10 +9,13 @@
  * score in column B, the away score in column C and who went first ("Home"/"Away") in column H.
  * If the matching All Scores cells have been typed over, it puts their links to the week tab back.
  * Every score sent is also listed on a "Website Results" tab.
+ * A match scored question by question on the site's Score page also gets a row on a "Match Answers" tab
+ * (one letter per question: h home, a away, x not answered), so the site can show who got each question.
  */
 
 const ADMIN = 'League';
 const LOG_TAB = 'Website Results';
+const ANSWERS_TAB = 'Match Answers';
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 function onOpen() {
@@ -36,6 +39,9 @@ function doPost(e) {
     if (!(isWhole_(homeScore) && isWhole_(awayScore))) return reply_({ ok: false, error: 'Scores must be whole numbers.' });
     if (req.wentFirst !== 'Home' && req.wentFirst !== 'Away') return reply_({ ok: false, error: 'Say which team went first.' });
 
+    const answers = req.answers == null ? null : String(req.answers);
+    if (answers !== null && !/^[hax]{60}$/.test(answers)) return reply_({ ok: false, error: 'The question-by-question answers aren’t right.' });
+
     const lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
@@ -54,10 +60,11 @@ function doPost(e) {
       SpreadsheetApp.flush();
 
       log_(ss, [new Date(), req.tab, req.home, homeScore, awayScore, req.away, req.wentFirst, who, before[0] + ' v ' + before[1]]);
+      if (answers) saveAnswers_(ss, [new Date(), sheet.getName(), req.home, req.away, req.wentFirst, answers, homeScore, awayScore]);
     } finally {
       lock.releaseLock();
     }
-    return reply_({ ok: true, by: who });
+    return reply_({ ok: true, by: who, answersSaved: !!answers });
   } catch (err) {
     return reply_({ ok: false, error: 'The sheet hit a problem: ' + err.message });
   }
@@ -156,6 +163,22 @@ function log_(ss, row) {
     sheet.setFrozenRows(1);
   }
   sheet.appendRow(row);
+}
+
+// One row per match on the Match Answers tab: scoring a match again replaces its row.
+function saveAnswers_(ss, row) {
+  let sheet = ss.getSheetByName(ANSWERS_TAB);
+  if (!sheet) {
+    sheet = ss.insertSheet(ANSWERS_TAB);
+    sheet.appendRow(['Sent', 'Week tab', 'Home', 'Away', 'Went first', 'Answers (h home, a away, x not answered)', 'Home score', 'Away score']);
+    sheet.setFrozenRows(1);
+    sheet.getRange('B:B').setNumberFormat('@');
+  }
+  const last = sheet.getLastRow();
+  const keys = last > 1 ? sheet.getRange(2, 2, last - 1, 3).getDisplayValues() : [];
+  const i = keys.findIndex(k => k[0] === row[1] && k[1] === row[2] && k[2] === row[3]);
+  if (i >= 0) sheet.getRange(i + 2, 1, 1, row.length).setValues([row]);
+  else sheet.appendRow(row);
 }
 
 function isWhole_(n) {
