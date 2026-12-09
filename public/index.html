@@ -268,6 +268,8 @@ form.send { display: grid; gap: 16px }
 .sc-secs.amber { color: #d98a00 }
 .sc-secs.red { color: var(--loss) }
 /* Dark footer: light timer digits, bright buttons. */
+.sc-tlabel { color: #b9cde0; font: 700 .8rem var(--font-body); letter-spacing: .06em; text-transform: uppercase }
+@media (max-width: 420px) { .sc-timer { gap: 7px; padding-inline: 8px } .sc-timer .btn { min-width: 4.6em; padding-inline: 10px } .sc-tlabel { font-size: .7rem; letter-spacing: .02em } .sc-timer .sc-secs { min-width: 3.1em; padding-inline: 6px; font-size: 1.5rem } }
 .sc-timer .sc-secs { background: #06121f; color: #eef7ff; border-color: #2a4560 }
 .sc-timer .sc-secs.amber { color: #ffb02e; border-color: #ffb02e }
 .sc-timer .sc-secs.red { color: #ff6b5e; border-color: #ff6b5e }
@@ -462,6 +464,7 @@ footer a { color: inherit }
       </div>
       <div id="sc-qs" style="display:grid;gap:8px;margin-top:14px"></div>
         <div class="sc-timer" id="sc-timer">
+          <span class="sc-tlabel">Timer</span>
           <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds"> 0.0</span>
           <button class="btn" type="button" id="tm-go">Start</button>
           <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
