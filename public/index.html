@@ -263,8 +263,8 @@ form.send { display: grid; gap: 16px }
 .sc-firsts button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn) }
 .sc-firsts button:disabled { cursor: not-allowed }
 .sc-firsts button:disabled:not([aria-pressed="true"]) { opacity: .45 }
-.sc-half { margin: 6px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid var(--brand) }
-.sc-half span { font: 600 1rem var(--font-display); font-variant-numeric: tabular-nums }
+.sc-half { margin: 10px 0 0; background: var(--head); color: var(--head-ink); border-radius: 10px; padding: 10px 12px; text-align: center; border-bottom: 3px solid var(--brand) }
+.sc-half h3 { font: 700 1.2rem/1.2 var(--font-display); letter-spacing: .02em }
 .sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
 .sc-q { border: 1px solid var(--line); border-left: 6px solid var(--ta); border-radius: 10px; padding: 8px 10px 10px; display: grid; gap: 8px; background: var(--surface); scroll-margin-top: calc(var(--top-h, 80px) + 150px) }
 .sc-q.b { border-left-color: var(--tb) }
@@ -825,7 +825,7 @@ function scDraw() {
       <div class="who"><span class="num">${i + 1}</span><span class="own">${esc(owner)}${/s$/i.test(owner) ? '’' : '’s'} question</span></div>
       <div class="opts" role="group" aria-label="Question ${i + 1}: who got it right?">${btn(t.aKey, 'a', t.a)}${btn(t.bKey, 'b', t.b)}${btn('x', 'x', 'Not answered')}</div></li>`;
   };
-  const half = (n, from) => `<div class="sc-half"><h3>${n === 1 ? 'First' : 'Second'} half</h3><span id="sc-h${n}"></span></div>
+  const half = (n, from) => `<div class="sc-half"><h3>${n === 1 ? 'First' : 'Second'} Half</h3></div>
     <ol class="sc-list">${Array.from({ length: 30 }, (_, k) => row(from + k)).join('')}</ol>`;
   $('sc-qs').innerHTML = half(1, 0) + half(2, 30);
   scTotalsDraw();
@@ -837,8 +837,6 @@ function scTotalsDraw() {
   $('sc-tot').innerHTML = `<span></span><span class="h" title="First half">1st</span><span class="h" title="Second half">2nd</span><span class="h">Total</span>
     ${name(t.a, 'a')}<span class="n">${a1}</span><span class="n">${a2}</span><span class="n all">${a1 + a2}</span>
     ${name(t.b, 'b')}<span class="n">${b1}</span><span class="n">${b2}</span><span class="n all">${b1 + b2}</span>`;
-  $('sc-h1').textContent = `${a1} – ${b1}`;
-  $('sc-h2').textContent = `${a2} – ${b2}`;
   const done = scState.a.filter(Boolean).length;
   $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
   $('sc-send').hidden = done < 60;
