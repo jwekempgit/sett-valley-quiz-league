@@ -234,20 +234,29 @@ form.send { display: grid; gap: 16px }
 .q-link:hover { background: color-mix(in srgb, var(--accent) 15%, transparent) }
 /* Score: record a match question by question. The team going first has the odd questions, the other the evens. */
 .sc-sum { position: sticky; top: var(--top-h, 80px); z-index: 4; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.08) }
-.sc-tot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); gap: 2px 12px; align-items: center; font-variant-numeric: tabular-nums }
+.sc-tot { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 2.6em); gap: 2px 6px; align-items: center; font-variant-numeric: tabular-nums }
 .sc-tot .h { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; text-align: center }
-.sc-tot .t { font-weight: 700; display: flex; align-items: center; gap: 6px; min-width: 0 }
+.sc-tot .t { font-weight: 700; display: grid; justify-items: start; gap: 1px; min-width: 0; line-height: 1.2; color: var(--ta) }
+.sc-tot .t.b { color: var(--tb) }
+.sc-tot .t span { max-width: 100% }
 .sc-tot .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.sc-tot .n { text-align: center; font: 600 1.05rem var(--font-display) }
+.sc-tot .n { text-align: center; align-self: center; font: 600 1.05rem var(--font-display) }
 .sc-tot .n.all { font-size: 1.35rem; font-weight: 800 }
 .sc-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--ta) }
 .sc-dot.b { background: var(--tb) }
-.sc-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
-.sc-bar .btn { flex: 1 1 auto }
+.sc-sum > * { min-width: 0 }
+.sc-top { display: flex; gap: 10px; align-items: center }
+.sc-top .sc-tot { flex: 1; min-width: 0 }
+.sc-clear { min-height: 36px; padding: 6px 12px; font-size: .9rem; flex: none }
+.sc-tot .oe { font: 700 .68rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px; flex: none; color: var(--ta); background: var(--ta-soft); overflow: visible }
+.sc-tot .oe.b { color: var(--tb); background: var(--tb-soft) }
+.sc-send { display: flex; gap: 8px; align-items: center }
+.sc-send input { flex: 1; min-width: 0; min-height: 38px; padding: 6px 10px }
+.sc-send .btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; flex: none }
 .sc-prog { font-size: .9rem; color: var(--muted) }
-#view-score { --ta: #0a8a73; --ta-soft: #d6f6ee; --tb: #c26a00; --tb-soft: #fde9cf }
-:root[data-theme="dark"] #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #ffb547; --tb-soft: #3b2a10 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #ffb547; --tb-soft: #3b2a10 } }
+#view-score { --ta: #0a8a73; --ta-soft: #d6f6ee; --tb: #1f5f9e; --tb-soft: #dce8f5 }
+:root[data-theme="dark"] #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-score { --ta: #2fffcd; --ta-soft: #0e3442; --tb: #7db7ff; --tb-soft: #14304f } }
 .sc-firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .sc-firsts button, .sc-q .opts button { font: 600 .95rem/1.15 var(--font-body); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 10px 8px; min-height: 46px; cursor: pointer }
 .sc-firsts button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn) }
@@ -364,9 +373,9 @@ footer a { color: inherit }
     </article>
   </section>
   <section class="view" id="view-score" hidden>
-    <article class="card">
+    <article class="card" id="sc-setup">
       <h2>Score a match</h2>
-      <p class="muted" style="margin:0">Keep score question by question. Tap who got each one right, in order: each question opens once the one before it is done. The team going first has the odd questions, the team going second the evens. This phone keeps your scoring if the page closes.</p>
+      <p class="muted" style="margin:0">Keep score question by question. Tap who got each one right, in order. The team going first has the odd questions, the team going second the evens. This phone keeps your scoring if the page closes.</p>
       <div class="field">
         <label for="sc-match">Match</label>
         <select id="sc-match"></select>
@@ -375,24 +384,20 @@ footer a { color: inherit }
       <div class="field" id="sc-first-wrap">
         <span class="label" id="sc-first-label">Which team goes first?</span>
         <div class="sc-firsts" role="group" aria-labelledby="sc-first-label" id="sc-firsts"></div>
-        <span class="small muted" id="sc-first-lock" hidden>Locked once question 1 is scored. To change it, use “Clear and start again” at the bottom.</span>
+        <span class="small muted" id="sc-first-lock" hidden>Locked once question 1 is scored.</span>
       </div>
     </article>
     <div id="sc-sheet" hidden>
       <div class="sc-sum" id="sc-sum">
-        <div class="sc-tot" id="sc-tot"></div>
-        <div class="sc-bar">
-          <span class="sc-prog" id="sc-prog"></span>
-          <button class="btn" type="button" id="sc-submit" hidden>Submit scores</button>
-        </div>
-        <div class="field" id="sc-code-wrap" hidden>
-          <label for="sc-code">Score code</label>
-          <input id="sc-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div>
+        <span class="sc-prog" id="sc-prog"></span>
+        <div class="sc-send" id="sc-send" hidden>
+          <input id="sc-code" type="text" placeholder="Score code" aria-label="Score code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="button" id="sc-submit">Submit</button>
         </div>
         <div id="sc-msg" class="notice" hidden></div>
       </div>
       <div id="sc-qs" style="display:grid;gap:8px;margin-top:14px"></div>
-      <p style="margin:18px 0 0;text-align:center"><button class="btn ghost" type="button" id="sc-reset">Clear and start again</button></p>
     </div>
   </section>
   <section class="view" id="view-questions" hidden>
@@ -809,7 +814,7 @@ function scTotals() {
 }
 
 function scDraw() {
-  if (!scState.first) { $('sc-sheet').hidden = true; $('sc-first-lock').hidden = true; return; }
+  if (!scState.first) { $('sc-sheet').hidden = true; $('sc-first-lock').hidden = true; $('sc-setup').hidden = false; return; }
   $('sc-sheet').hidden = false;
   const t = scTeams();
   const row = i => {
@@ -827,20 +832,21 @@ function scDraw() {
 
 function scTotalsDraw() {
   const { t, a1, b1, a2, b2 } = scTotals();
-  const name = (n, cls) => `<span class="t"><i class="sc-dot ${cls}"></i><span>${esc(n)}</span></span>`;
-  $('sc-tot').innerHTML = `<span></span><span class="h">1st half</span><span class="h">2nd half</span><span class="h">Total</span>
+  const name = (n, cls) => `<span class="t ${cls}"><span>${esc(n)}</span><b class="oe ${cls}">${cls === 'a' ? 'Odds' : 'Evens'}</b></span>`;
+  $('sc-tot').innerHTML = `<span></span><span class="h" title="First half">1st</span><span class="h" title="Second half">2nd</span><span class="h">Total</span>
     ${name(t.a, 'a')}<span class="n">${a1}</span><span class="n">${a2}</span><span class="n all">${a1 + a2}</span>
     ${name(t.b, 'b')}<span class="n">${b1}</span><span class="n">${b2}</span><span class="n all">${b1 + b2}</span>`;
   $('sc-h1').textContent = `${a1} – ${b1}`;
   $('sc-h2').textContent = `${a2} – ${b2}`;
   const done = scState.a.filter(Boolean).length;
   $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
-  $('sc-submit').hidden = done < 60;
-  $('sc-code-wrap').hidden = done < 60 || !!store.get('svql-code');
+  $('sc-send').hidden = done < 60;
   // Who goes first is locked in once question 1 has been scored.
   const locked1 = scState.a.some(Boolean);
   $('sc-firsts').querySelectorAll('button').forEach(b => { b.disabled = locked1; });
   $('sc-first-lock').hidden = !locked1;
+  // Once scoring starts the setup box goes, to leave room for the questions.
+  $('sc-setup').hidden = locked1;
   // Questions go in order: a question can't be scored until the one before it has an answer.
   const next = scState.a.findIndex(v => !v);
   document.querySelectorAll('.sc-q').forEach((li, i) => {
@@ -849,6 +855,17 @@ function scTotalsDraw() {
     li.classList.toggle('locked', locked);
     li.querySelectorAll('button').forEach(b => { b.disabled = locked; });
   });
+}
+
+// Scroll so a question sits in the middle of the space between the totals and the nav bar
+// (the browser stops at the top and bottom of the page, so the first and last few stay put).
+function scCentre(i, instant) {
+  const el = $('sc-q' + i);
+  if (!el) return;
+  const top = $('sc-sum').getBoundingClientRect().bottom, bottom = $('app-bar').getBoundingClientRect().top;
+  const r = el.getBoundingClientRect();
+  const y = scrollY + r.top + r.height / 2 - (top + (bottom - top) / 2);
+  scrollTo({ top: Math.max(0, y), behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 $('sc-match').addEventListener('change', () => { $('sc-ok').hidden = true; scSent = false; scPick(true); });
@@ -864,6 +881,7 @@ $('sc-qs').addEventListener('click', e => {
   if (!b) return;
   const i = Number(b.dataset.q);
   if (i > 0 && !scState.a[i - 1]) return;
+  const wasNext = !scState.a[i];
   // Tapping the chosen answer again clears it, but only for the last one answered, so there are never gaps.
   if (scState.a[i] === b.dataset.v) { if (scState.a[i + 1]) return; scState.a[i] = null; }
   else scState.a[i] = b.dataset.v;
@@ -871,7 +889,10 @@ $('sc-qs').addEventListener('click', e => {
   const li = $('sc-q' + i);
   li.classList.toggle('done', !!scState.a[i]);
   li.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === scState.a[i]));
+  const hadSetup = !$('sc-setup').hidden;
   scTotalsDraw();
+  if (wasNext && scState.a[i] && i < 59) scCentre(i + 1, hadSetup);
+  else if (hadSetup && $('sc-setup').hidden) scCentre(i, true);
 });
 $('sc-reset').addEventListener('click', () => {
   if (!confirm('Clear every answer for this match and start again?')) return;
@@ -888,7 +909,7 @@ $('sc-submit').addEventListener('click', async () => {
   const { w, m } = cur;
   if (w.date > todayIso()) return show(`You can submit this on match night, ${longDay(w.date)}. Your scoring is saved on this phone till then.`, 'error');
   const code = ($('sc-code').value || store.get('svql-code') || '').trim();
-  if (!code) { $('sc-code-wrap').hidden = false; return show('Enter the score code.', 'error'); }
+  if (!code) { $('sc-code').focus(); return show('Enter the score code.', 'error'); }
   if (m.played && !confirm(`${m.home} v ${m.away} already shows ${m.homeScore}–${m.awayScore}. Replace it with ${homeScore}–${awayScore}?`)) return;
   if (!m.played && !confirm(`Submit ${m.home} ${homeScore} – ${awayScore} ${m.away}?`)) return;
   const btn = $('sc-submit');
@@ -901,7 +922,7 @@ $('sc-submit').addEventListener('click', async () => {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      if (res.status === 403) { store.set('svql-code', ''); $('sc-code').value = ''; $('sc-code-wrap').hidden = false; }
+      if (res.status === 403) { store.set('svql-code', ''); $('sc-code').value = ''; }
       throw new Error(data.error || 'The score didn’t send. Please try again.');
     }
     store.set('svql-code', code);
@@ -914,7 +935,7 @@ $('sc-submit').addEventListener('click', async () => {
   } catch (err) {
     show(err.message, 'error');
   } finally {
-    btn.disabled = false; btn.textContent = 'Submit scores';
+    btn.disabled = false; btn.textContent = 'Submit';
   }
 });
 // Keep the running totals just under the sticky header.
