@@ -241,7 +241,7 @@ form.send { display: grid; gap: 16px }
 .sc-tot .t span { white-space: normal !important; margin-right: 6px }
 .sc-tot .t .oe { display: inline-block; vertical-align: 2px; white-space: nowrap }
 .sc-tot .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.sc-tot .n { text-align: center; align-self: center; font: 600 1.05rem var(--font-display) }
+.sc-tot .n { text-align: center; align-self: center; font: 700 1.05rem var(--font-body); font-variant-numeric: tabular-nums }
 .sc-tot .n.all { font-size: 1.35rem; font-weight: 800 }
 .sc-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--ta) }
 .sc-dot.b { background: var(--tb) }
@@ -250,10 +250,10 @@ form.send { display: grid; gap: 16px }
 .sc-top .sc-tot { flex: 1; min-width: 0 }
 .sc-clear { min-height: 36px; padding: 6px 10px; font-size: .9rem }
 .sc-side { flex: none; display: grid; gap: 4px; justify-items: center }
-.sc-count { font: 700 1rem var(--font-display); font-variant-numeric: tabular-nums; color: var(--muted) }
+.sc-count { font: 700 1rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--muted) }
 /* Simple question timer: seconds only, amber from 20, red from 30. */
 .sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px }
-.sc-secs { font: 800 1.7rem/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg) }
+.sc-secs { font: 700 1.7rem/1 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: -.02em; white-space: pre; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg) }
 .sc-secs.amber { border-color: #d98a00 }
 .sc-secs.red { border-color: var(--loss) }
 .sc-secs.amber { color: #d98a00 }
@@ -436,7 +436,7 @@ footer a { color: inherit }
       <div class="sc-sum" id="sc-sum">
         <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><div class="sc-side"><span class="sc-count" id="sc-prog" aria-label="Questions answered"></span><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div></div>
         <div class="sc-timer">
-          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds">0.0</span>
+          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds"> 0.0</span>
           <button class="btn" type="button" id="tm-go">Start</button>
           <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
           <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
@@ -1020,7 +1020,7 @@ function tmBeep(times, freq, len, gap) {
 }
 function tmDraw() {
   const el = $('tm-secs'), secs = tmNow() / 1000;
-  el.textContent = (Math.floor(secs * 10) / 10).toFixed(1);
+  el.textContent = (Math.floor(secs * 10) / 10).toFixed(1).padStart(4, ' '); // padded so 9.9 → 10.0 doesn't jump
   el.classList.toggle('amber', secs >= 20 && secs < 30);
   el.classList.toggle('red', secs >= 30);
   $('tm-go').textContent = tm.id ? 'Stop' : 'Start';
