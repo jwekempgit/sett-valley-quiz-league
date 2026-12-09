@@ -842,7 +842,8 @@ function renderScore() {
     return;
   }
   const saved = scLoad();
-  const want = sel.value || (saved && saved.id) || '';
+  // A match already under way wins; otherwise the match picked this visit, else your team's match.
+  const want = (saved && (saved.started || saved.a.some(Boolean)) && saved.id) || sel.value || '';
   const team = myTeam();
   const weeks = [...new Set(list.map(x => x.w))];
   sel.innerHTML = '<option value="">Choose the match…</option>' + weeks.map(w => `<optgroup label="Week ${w.week} · ${day(w.date)}">` +
