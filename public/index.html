@@ -251,6 +251,8 @@ form.send { display: grid; gap: 16px }
 .sc-firsts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .sc-firsts button, .sc-q .opts button { font: 600 .95rem/1.15 var(--font-body); border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 10px 8px; min-height: 46px; cursor: pointer }
 .sc-firsts button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); border-color: var(--btn) }
+.sc-firsts button:disabled { cursor: not-allowed }
+.sc-firsts button:disabled:not([aria-pressed="true"]) { opacity: .45 }
 .sc-half { margin: 6px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid var(--brand) }
 .sc-half span { font: 600 1rem var(--font-display); font-variant-numeric: tabular-nums }
 .sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
@@ -373,6 +375,7 @@ footer a { color: inherit }
       <div class="field" id="sc-first-wrap">
         <span class="label" id="sc-first-label">Which team goes first?</span>
         <div class="sc-firsts" role="group" aria-labelledby="sc-first-label" id="sc-firsts"></div>
+        <span class="small muted" id="sc-first-lock" hidden>Locked once question 1 is scored. To change it, use “Clear and start again” at the bottom.</span>
       </div>
     </article>
     <div id="sc-sheet" hidden>
@@ -806,7 +809,7 @@ function scTotals() {
 }
 
 function scDraw() {
-  if (!scState.first) { $('sc-sheet').hidden = true; return; }
+  if (!scState.first) { $('sc-sheet').hidden = true; $('sc-first-lock').hidden = true; return; }
   $('sc-sheet').hidden = false;
   const t = scTeams();
   const row = i => {
@@ -834,6 +837,10 @@ function scTotalsDraw() {
   $('sc-prog').textContent = done === 60 ? 'All 60 questions scored.' : `${done} of 60 questions scored`;
   $('sc-submit').hidden = done < 60;
   $('sc-code-wrap').hidden = done < 60 || !!store.get('svql-code');
+  // Who goes first is locked in once question 1 has been scored.
+  const locked1 = scState.a.some(Boolean);
+  $('sc-firsts').querySelectorAll('button').forEach(b => { b.disabled = locked1; });
+  $('sc-first-lock').hidden = !locked1;
   // Questions go in order: a question can't be scored until the one before it has an answer.
   const next = scState.a.findIndex(v => !v);
   document.querySelectorAll('.sc-q').forEach((li, i) => {
@@ -847,7 +854,7 @@ function scTotalsDraw() {
 $('sc-match').addEventListener('change', () => { $('sc-ok').hidden = true; scSent = false; scPick(true); });
 $('sc-firsts').addEventListener('click', e => {
   const b = e.target.closest('button[data-first]');
-  if (!b) return;
+  if (!b || scState.a.some(Boolean)) return;
   scState.first = b.dataset.first; scSave(scState);
   $('sc-firsts').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   scDraw();
