@@ -45,7 +45,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 [hidden] { display: none !important }
 .wrap { max-width: 920px; margin: 0 auto; padding-inline: 16px }
 header.top { background: var(--head); color: var(--head-ink); position: sticky; top: 0; z-index: 5 }
-header.top .wrap { padding-block: 12px; display: grid; gap: 8px }
+header.top .wrap { padding-block: 12px; display: grid; gap: 8px; position: relative }
+/* The Score page hides the nav bar for room; a Menu button in the banner brings it back. */
+.menu-btn { display: none; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 700 .95rem var(--font-body); color: var(--head-ink); background: rgba(255,255,255,.08); border: 1.5px solid rgba(47,255,205,.7); border-radius: 999px; padding: 8px 14px; cursor: pointer; align-items: center; gap: 6px }
+.menu-btn svg { width: 18px; height: 18px }
+body.on-score .menu-btn { display: inline-flex }
+body.on-score header.top .brand { padding-right: 96px }
+@media (max-width: 520px) { body.on-score .brand h1 { font-size: 1.05rem } body.on-score .brand img { height: 40px } body.on-score .brand .season { font-size: .72rem } }
+body.on-score:not(.menu-open) .app-bar { display: none }
+body.on-score .app-bar { z-index: 46 }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; justify-self: start }
 .brand img { height: 56px; width: auto; flex: none; display: block }
 .brand h1 { font: 800 1.6rem/1.1 var(--font-display); margin: 0; letter-spacing: .005em }
@@ -252,13 +260,15 @@ form.send { display: grid; gap: 16px }
 .sc-side { flex: none; display: grid; gap: 4px; justify-items: center }
 .sc-count { font: 700 1rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--muted) }
 /* Simple question timer: seconds only, amber from 20, red from 30. */
-.sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 8px }
+/* On the Score page the timer is a footer fixed to the bottom of the screen, where the nav bar usually sits. */
+.sc-timer { display: flex; align-items: center; justify-content: center; gap: 10px; position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 2px solid var(--brand); box-shadow: 0 -6px 18px rgba(0,0,0,.15) }
 .sc-secs { font: 700 1.7rem/1 ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; letter-spacing: -.02em; white-space: pre; font-variant-numeric: tabular-nums; min-width: 3.4em; text-align: center; color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg) }
 .sc-secs.amber { border-color: #d98a00 }
 .sc-secs.red { border-color: var(--loss) }
 .sc-secs.amber { color: #d98a00 }
 .sc-secs.red { color: var(--loss) }
-.sc-timer .btn { min-height: 38px; padding: 6px 14px; font-size: .92rem; min-width: 5.2em }
+.sc-timer .btn { min-height: 50px; padding: 8px 16px; font-size: 1rem; min-width: 5.4em }
+.sc-timer .sc-sound { width: 50px; height: 50px }
 .sc-timer .btn:disabled { opacity: .4; cursor: not-allowed }
 .sc-sound { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0 }
 .sc-sound svg { width: 20px; height: 20px }
@@ -340,6 +350,7 @@ footer a { color: inherit }
         <div class="season" id="season">Pub quiz league · Sett Valley, Derbyshire</div>
       </div>
     </a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-controls="app-bar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   </div>
 </header>
 
@@ -435,12 +446,6 @@ footer a { color: inherit }
     <div id="sc-sheet" hidden>
       <div class="sc-sum" id="sc-sum">
         <div class="sc-top"><div class="sc-tot" id="sc-tot"></div><div class="sc-side"><span class="sc-count" id="sc-prog" aria-label="Questions answered"></span><button class="btn ghost sc-clear" type="button" id="sc-reset">Clear</button></div></div>
-        <div class="sc-timer">
-          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds"> 0.0</span>
-          <button class="btn" type="button" id="tm-go">Start</button>
-          <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
-          <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
-        </div>
         <div class="sc-send" id="sc-send" hidden>
           <input id="sc-code" type="text" placeholder="Score code" aria-label="Score code" autocomplete="off" autocapitalize="characters" spellcheck="false">
           <button class="btn" type="button" id="sc-submit">Submit</button>
@@ -448,6 +453,12 @@ footer a { color: inherit }
         <div id="sc-msg" class="notice" hidden></div>
       </div>
       <div id="sc-qs" style="display:grid;gap:8px;margin-top:14px"></div>
+        <div class="sc-timer" id="sc-timer">
+          <span class="sc-secs" id="tm-secs" role="timer" aria-label="Seconds"> 0.0</span>
+          <button class="btn" type="button" id="tm-go">Start</button>
+          <button class="btn ghost" type="button" id="tm-reset" disabled>Reset</button>
+          <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
+        </div>
     </div>
   </section>
   <section class="view" id="view-scored" hidden>
@@ -912,7 +923,7 @@ function scTotalsDraw() {
 function scCentre(i, instant) {
   const el = $('sc-q' + i);
   if (!el) return;
-  const top = $('sc-sum').getBoundingClientRect().bottom, bottom = $('app-bar').getBoundingClientRect().top;
+  const top = $('sc-sum').getBoundingClientRect().bottom, bottom = $('sc-sheet').hidden ? innerHeight : $('sc-timer').getBoundingClientRect().top;
   const r = el.getBoundingClientRect();
   const y = scrollY + r.top + r.height / 2 - (top + (bottom - top) / 2);
   scrollTo({ top: Math.max(0, y), behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -1048,6 +1059,11 @@ $('tm-reset').addEventListener('click', () => { if (tm.id) return; tm.ms = 0; tm
 $('tm-sound').addEventListener('click', () => { store.set('svql-sound', soundOn() ? 'off' : 'on'); tmSoundDraw(); });
 tmSoundDraw(); tmDraw();
 
+$('menu-btn').addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  $('menu-btn').setAttribute('aria-expanded', open);
+});
+$('app-bar').addEventListener('click', () => { document.body.classList.remove('menu-open'); $('menu-btn').setAttribute('aria-expanded', 'false'); });
 // Keep the running totals just under the sticky header.
 new ResizeObserver(([e]) => document.documentElement.style.setProperty('--top-h', e.target.offsetHeight + 'px')).observe(document.querySelector('header.top'));
 
@@ -1345,6 +1361,8 @@ function route() {
   if (plain) $('status').hidden = true; else if (!league) $('status').hidden = false;
   // The table, Questions, Rules and Join live under Extras.
   const tab = { scored: 'score', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
+  document.body.classList.toggle('on-score', view === 'score');
+  document.body.classList.remove('menu-open'); $('menu-btn').setAttribute('aria-expanded', 'false');
   document.querySelectorAll('#app-bar a').forEach(a => { if (a.dataset.app === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'fixtures' && league && !route.scrolled) {
     route.scrolled = true;
