@@ -1,4 +1,4 @@
-import { checkScores } from '../../lib/league.js';
+import { checkScores, answersMatch } from '../../lib/league.js';
 import { loadLeague, londonToday } from './league.js';
 
 // POST /api/submit: anyone from either team sends the final score, using the one score code the whole league
@@ -17,6 +17,9 @@ export async function onRequestPost({ request, env }) {
   const bad = checkScores(homeScore, awayScore);
   if (bad) return json({ error: bad }, 400);
   if (!wentFirst) return json({ error: 'Say which team went first.' }, 400);
+  // From the Score page: who got each question. Optional, but if it's sent it has to agree with the score.
+  const answers = body.answers == null ? null : String(body.answers);
+  if (answers !== null && !answersMatch(answers, homeScore, awayScore)) return json({ error: 'The question-by-question answers don’t add up to that score.' }, 400);
   if (env.SCORE_CODE && normCode(body.code) !== normCode(env.SCORE_CODE)) return json({ error: 'That score code isn’t right.' }, 403);
 
   const league = await loadLeague(env);
@@ -30,7 +33,7 @@ export async function onRequestPost({ request, env }) {
     const res = await fetch(String(env.APPS_SCRIPT_URL).trim(), {
       method: 'POST',
       headers: { 'content-type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ tab: week.tab, home: match.home, away: match.away, homeScore, awayScore, wentFirst, code: String(env.LEAGUE_CODE).trim() }),
+      body: JSON.stringify({ tab: week.tab, home: match.home, away: match.away, homeScore, awayScore, wentFirst, answers, code: String(env.LEAGUE_CODE).trim() }),
       redirect: 'follow',
     });
     result = await res.json();
@@ -39,8 +42,10 @@ export async function onRequestPost({ request, env }) {
   }
   if (!result.ok) return json({ error: result.error || 'The sheet didn’t accept the score.' }, 400);
 
-  await caches.default.delete(new Request(`${new URL(request.url).origin}/api/league`));
-  return json({ ok: true, week: week.week, home: match.home, away: match.away, homeScore, awayScore, by: result.by });
+  const origin = new URL(request.url).origin;
+  await caches.default.delete(new Request(`${origin}/api/league`));
+  if (answers) await caches.default.delete(new Request(`${origin}/api/answers`));
+  return json({ ok: true, week: week.week, home: match.home, away: match.away, homeScore, awayScore, by: result.by, answersSaved: !!result.answersSaved });
 }
 
 const normCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

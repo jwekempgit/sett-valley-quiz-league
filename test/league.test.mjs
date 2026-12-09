@@ -69,3 +69,18 @@ test('who went first comes from the week tab', () => {
   assert.deepEqual(l.weeks[0].matches.map(m => m.first), ['away', 'home', undefined, undefined]);
   assert.equal(l.weeks[1].matches[0].first, undefined);
 });
+
+test('reads the Match Answers tab and checks answers against the score', async () => {
+  const { parseAnswers, answersMatch } = await import('../lib/league.js');
+  const a = 'h'.repeat(30) + 'a'.repeat(20) + 'x'.repeat(10);
+  const csv = [
+    `"10/12/2026 22:30:00","10-12-2026","Lodgers","Malt Disley","Away","${'x'.repeat(60)}","0","0"`,
+    `"10/12/2026 22:40:00","10-12-2026","Lodgers","Malt Disley","Away","${a}","30","20"`,
+    `"","Week 1","REMS","","","","",""`,
+    `"x","10-12-2026","Old Hall","Papermill","Home","hhh","3","0"`,
+  ].join('\n');
+  assert.deepEqual(parseAnswers(csv), [{ tab: '10-12-2026', home: 'Lodgers', away: 'Malt Disley', first: 'Away', answers: a }]);
+  assert.equal(answersMatch(a, 30, 20), true);
+  assert.equal(answersMatch(a, 29, 21), false);
+  assert.equal(answersMatch('hax', 1, 1), false);
+});
