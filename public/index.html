@@ -319,6 +319,17 @@ form.send { display: grid; gap: 16px }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-q .opts button.a[aria-pressed="true"], :root:not([data-theme="light"]) .sc-q .opts button.b[aria-pressed="true"] { color: #03211b } }
 .sc-q.done { opacity: .92 }
 .sc-q.locked { opacity: .45 }
+.lv-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px }
+.lv-list li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px }
+.lv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.lv-st { font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; background: var(--line); color: var(--muted) }
+.lv-st.on { background: #fff1cc; color: #8a5a00 }
+.lv-st.ready { background: #dcecff; color: #1d4f8a }
+.lv-st.done { background: #d6f5e6; color: #11663f }
+.lv-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-weight: 700; font-variant-numeric: tabular-nums }
+.lv-sc .n { font: 800 1.3rem var(--font-body); text-align: right }
+.lv-sc .first::after { content: " · went first"; font-weight: 500; font-size: .8rem; color: var(--muted) }
+.lv-meta { font-size: .82rem; color: var(--muted) }
 .sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
 .sc-hist li { border-top: 1px solid var(--line) }
 .sc-hist li:first-child { border-top: 0 }
@@ -471,6 +482,13 @@ footer a { color: inherit }
           <button class="sc-sound" type="button" id="tm-sound" aria-label="Sound" title="Sound on or off"></button>
         </div>
     </div>
+  </section>
+  <section class="view" id="view-live" hidden>
+    <article class="card">
+      <div class="card-head"><div><span class="pill">Live</span><h2 id="lv-title">Live scores</h2></div><span class="small muted" id="lv-upd"></span></div>
+      <div id="lv-note" class="notice" hidden></div>
+      <ul class="lv-list" id="lv-list"></ul>
+    </article>
   </section>
   <section class="view" id="view-scored" hidden>
     <p style="margin:0"><a href="#score" class="small" style="color:var(--accent);font-weight:600">← Score</a></p>
@@ -820,7 +838,25 @@ $('send-form').addEventListener('submit', async e => {
    Answers are kept as 'h' (home got it), 'a' (away got it) or 'x' (not answered), so changing who went first keeps them. */
 const SC_KEY = 'svql-scoring';
 const scLoad = () => { try { return JSON.parse(store.get(SC_KEY)) || null } catch { return null } };
-const scSave = st => store.set(SC_KEY, JSON.stringify(st));
+const scSave = st => { store.set(SC_KEY, JSON.stringify(st)); liveQueue(st); };
+// Live page: send where this match has got to, at most every 20 seconds (and straight away when the page is put away).
+let liveTimer = null, liveLast = 0, livePending = null;
+function liveQueue(st) {
+  if (!st || !st.id) return;
+  livePending = st;
+  if (liveTimer) return;
+  liveTimer = setTimeout(liveSend, Math.max(0, 20000 - (Date.now() - liveLast)));
+}
+function liveSend() {
+  clearTimeout(liveTimer); liveTimer = null;
+  const st = livePending; livePending = null;
+  if (!st) return;
+  liveLast = Date.now();
+  const [week, home, away] = st.id.split('|');
+  fetch('/api/live', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ week: Number(week), home, away, first: st.first, started: !!st.started, answers: st.a.map(v => v || '-').join('') }) }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && livePending) liveSend(); });
 const scId = (w, m) => `${w.week}|${m.home}|${m.away}`;
 let scState = null, scSent = false;
 
@@ -1358,21 +1394,72 @@ async function showSearch(weeks) {
   $('q-sets').querySelectorAll('.q-w a').forEach(a => a.addEventListener('click', () => { $('q-search').value = ''; }));
 }
 
+// Live page (#live, or /live): only reached by its address. Shows each of this week's matches: not started,
+// being scored (with the score so far, from the Score page) or sent. Refreshes every 15 seconds while open.
+let liveData = { matches: {} }, liveTick = null, liveLeagueAt = 0;
+const ukTime = iso => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const liveWeek = () => league && (league.weeks.find(w => w.date === todayIso()) || weekOf(league.nextWeek) || weekOf(league.lastWeek));
+function liveView(on) {
+  if (!on) { clearInterval(liveTick); liveTick = null; return; }
+  if (liveTick) return;
+  liveFetch();
+  liveTick = setInterval(liveFetch, 15000);
+}
+async function liveFetch() {
+  if (Date.now() - liveLeagueAt > 60000) { liveLeagueAt = Date.now(); await load(); }
+  const w = liveWeek();
+  if (w) {
+    const q = w.matches.map(m => 'k=' + encodeURIComponent(scId(w, m))).join('&');
+    try { const r = await fetch('/api/live?' + q, { cache: 'no-store' }); if (r.ok) liveData = await r.json(); } catch {}
+  }
+  renderLive();
+}
+function renderLive() {
+  const w = liveWeek();
+  if (!w) { $('lv-title').textContent = 'Live scores'; $('lv-list').innerHTML = '<li class="muted">No matches coming up.</li>'; return; }
+  $('lv-title').textContent = `Week ${w.week} · ${longDay(w.date)}`;
+  $('lv-upd').textContent = `Updated ${ukTime(new Date().toISOString())}`;
+  const note = $('lv-note');
+  note.hidden = !liveData.off;
+  if (liveData.off) { note.className = 'notice error'; note.textContent = 'Live scoring isn’t switched on yet: the site needs its LIVE storage in Cloudflare. Sent scores still show below.'; }
+  $('lv-list').innerHTML = w.matches.map(m => {
+    const d = (liveData.matches || {})[scId(w, m)] || null;
+    const a = d && d.answers ? d.answers : '';
+    const n = a.replace(/-/g, '').length;
+    const count = (k, from, to) => a.slice(from, to).split('').filter(v => v === k).length;
+    const sent = m.played || (d && d.submitted);
+    let st;
+    if (sent) st = `<span class="lv-st done">Submitted${d && d.submitted ? ' ' + ukTime(d.submitted) : ''}</span>`;
+    else if (d && (d.started || n)) st = `<span class="lv-st on">Scoring · ${n}/60</span>`;
+    else if (d && d.first) st = `<span class="lv-st ready">Ready to start</span>`;
+    else st = '<span class="lv-st">Not started</span>';
+    const hs = m.played ? m.homeScore : d && d.submitted ? d.homeScore : count('h', 0, 60);
+    const as = m.played ? m.awayScore : d && d.submitted ? d.awayScore : count('a', 0, 60);
+    const first = (d && d.first) || { home: 'Home', away: 'Away' }[m.first] || '';
+    const halves = n ? `1st half ${count('h', 0, 30)}–${count('a', 0, 30)}${n > 30 ? ` · 2nd half ${count('h', 30, 60)}–${count('a', 30, 60)}` : ''}` : '';
+    const meta = [halves, d && d.updated && !sent ? `Last update ${ukTime(d.updated)}` : ''].filter(Boolean).join(' · ');
+    return `<li><div class="lv-top"><b>${esc(m.home)} v ${esc(m.away)}</b>${st}</div>
+      <div class="lv-sc"><span class="${first === 'Home' ? 'first' : ''}">${esc(m.home)}</span><span class="n">${hs}</span><span class="${first === 'Away' ? 'first' : ''}">${esc(m.away)}</span><span class="n">${as}</span></div>
+      ${meta ? `<div class="lv-meta">${meta}</div>` : ''}</li>`;
+  }).join('');
+}
+
 function route() {
   const [name, arg] = (location.hash || '#home').slice(1).split('/');
-  const view = ['home', 'table', 'fixtures', 'score', 'scored', 'send', 'questions', 'rules', 'join', 'extras', 'settings'].includes(name) ? name : 'home';
+  const view = ['home', 'table', 'fixtures', 'score', 'scored', 'send', 'questions', 'rules', 'join', 'extras', 'settings', 'live'].includes(name) ? name : 'home';
   if (view === 'questions' && league) renderQuestions(Number(arg));
   if (view === 'settings') renderSettings();
   if (view === 'score' && league) renderScore();
   if ((view === 'score' || view === 'scored') && league) { if (scRemote === null) { scRemote = undefined; scAnswersLoad(); } scHistory(); }
   if (view === 'scored' && league) renderScored();
+  liveView(view === 'live');
   // These pages don't need the league sheet, so they show even if it hasn't loaded.
   const plain = ['join', 'rules', 'extras', 'settings'].includes(view);
   if (view !== route.view) { route.view = view; scrollTo(0, 0); if (view !== 'scored') svJustSent = ''; }
   document.querySelectorAll('section.view').forEach(s => { s.hidden = s.id !== 'view-' + view || (!league && !plain); });
   if (plain) $('status').hidden = true; else if (!league) $('status').hidden = false;
   // The table, Questions, Rules and Join live under Extras.
-  const tab = { scored: 'score', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
+  const tab = { scored: 'score', live: '', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
   document.body.classList.toggle('on-score', view === 'score');
   document.body.classList.remove('menu-open'); $('menu-btn').setAttribute('aria-expanded', 'false');
   document.querySelectorAll('#app-bar a').forEach(a => { if (a.dataset.app === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
