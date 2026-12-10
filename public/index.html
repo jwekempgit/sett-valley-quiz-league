@@ -330,7 +330,7 @@ form.send { display: grid; gap: 16px }
 .lv-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-weight: 700; font-variant-numeric: tabular-nums }
 .lv-sc .n { font: 800 1.3rem var(--font-body); text-align: right }
 .lv-sc .first::after { content: " · went first"; font-weight: 500; font-size: .8rem; color: var(--muted) }
-.lv-meta { font-size: .82rem; color: var(--muted) }
+.lv-meta { font-size: .8rem; color: var(--muted); text-align: right }
 .sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
 .sc-hist li { border-top: 1px solid var(--line) }
 .sc-hist li:first-child { border-top: 0 }
@@ -1437,11 +1437,9 @@ function renderLive() {
     const hs = m.played ? m.homeScore : d && d.submitted ? d.homeScore : count('h', 0, 60);
     const as = m.played ? m.awayScore : d && d.submitted ? d.awayScore : count('a', 0, 60);
     const first = (d && d.first) || { home: 'Home', away: 'Away' }[m.first] || '';
-    const halves = n ? `1st half ${count('h', 0, 30)}–${count('a', 0, 30)}${n > 30 ? ` · 2nd half ${count('h', 30, 60)}–${count('a', 30, 60)}` : ''}` : '';
-    const meta = [halves, d && d.updated && !sent ? `Last update ${ukTime(d.updated)}` : ''].filter(Boolean).join(' · ');
-    return `<li><div class="lv-top"><b>${esc(m.home)} v ${esc(m.away)}</b>${st}</div>
-      <div class="lv-sc"><span class="${first === 'Home' ? 'first' : ''}">${esc(m.home)}</span><span class="n">${hs}</span><span class="${first === 'Away' ? 'first' : ''}">${esc(m.away)}</span><span class="n">${as}</span></div>
-      ${meta ? `<div class="lv-meta">${meta}</div>` : ''}</li>`;
+    const meta = d && d.updated && !sent ? ukTime(d.updated) : '';
+    return `<li><div class="lv-top">${st}${meta ? `<span class="lv-meta">${meta}</span>` : ''}</div>
+      <div class="lv-sc"><span class="${first === 'Home' ? 'first' : ''}">${esc(m.home)}</span><span class="n">${hs}</span><span class="${first === 'Away' ? 'first' : ''}">${esc(m.away)}</span><span class="n">${as}</span></div></li>`;
   }).join('');
 }
 
