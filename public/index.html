@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#143a5e">
 <meta name="description" content="Sett Valley Quiz League: league table, fixtures, results and who is setting the questions each week.">
 <title>Sett Valley Quiz League</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png" id="ic-fav">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" id="ic-touch">
+<meta name="apple-mobile-web-app-title" content="Sett Valley Quiz League" id="ic-title">
 <script>/* Light or dark from Settings, set before the page draws so it doesn't flash. */ try { const t = localStorage.getItem('svql-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -330,7 +331,7 @@ form.send { display: grid; gap: 16px }
 .lv-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-weight: 700; font-variant-numeric: tabular-nums }
 .lv-sc .n { font: 800 1.3rem var(--font-body); text-align: right }
 .lv-sc .first::after { content: " · went first"; font-weight: 500; font-size: .8rem; color: var(--muted) }
-.lv-meta { font-size: .82rem; color: var(--muted) }
+.lv-meta { font-size: .8rem; color: var(--muted); text-align: right }
 .sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
 .sc-hist li { border-top: 1px solid var(--line) }
 .sc-hist li:first-child { border-top: 0 }
@@ -1437,11 +1438,9 @@ function renderLive() {
     const hs = m.played ? m.homeScore : d && d.submitted ? d.homeScore : count('h', 0, 60);
     const as = m.played ? m.awayScore : d && d.submitted ? d.awayScore : count('a', 0, 60);
     const first = (d && d.first) || { home: 'Home', away: 'Away' }[m.first] || '';
-    const halves = n ? `1st half ${count('h', 0, 30)}–${count('a', 0, 30)}${n > 30 ? ` · 2nd half ${count('h', 30, 60)}–${count('a', 30, 60)}` : ''}` : '';
-    const meta = [halves, d && d.updated && !sent ? `Last update ${ukTime(d.updated)}` : ''].filter(Boolean).join(' · ');
-    return `<li><div class="lv-top"><b>${esc(m.home)} v ${esc(m.away)}</b>${st}</div>
-      <div class="lv-sc"><span class="${first === 'Home' ? 'first' : ''}">${esc(m.home)}</span><span class="n">${hs}</span><span class="${first === 'Away' ? 'first' : ''}">${esc(m.away)}</span><span class="n">${as}</span></div>
-      ${meta ? `<div class="lv-meta">${meta}</div>` : ''}</li>`;
+    const meta = d && d.updated && !sent ? ukTime(d.updated) : '';
+    return `<li><div class="lv-top">${st}${meta ? `<span class="lv-meta">${meta}</span>` : ''}</div>
+      <div class="lv-sc"><span class="${first === 'Home' ? 'first' : ''}">${esc(m.home)}</span><span class="n">${hs}</span><span class="${first === 'Away' ? 'first' : ''}">${esc(m.away)}</span><span class="n">${as}</span></div></li>`;
   }).join('');
 }
 
@@ -1463,6 +1462,11 @@ function route() {
   const tab = { scored: 'score', live: '', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
   document.body.classList.toggle('on-score', view === 'score');
   document.body.classList.toggle('on-live', view === 'live');
+  // The Live page has its own icon and name, so it can be added to a home screen as its own app.
+  $('ic-touch').href = view === 'live' ? '/live-touch-icon.png' : '/apple-touch-icon.png';
+  $('ic-fav').href = view === 'live' ? '/live-favicon.png' : '/favicon.png';
+  $('ic-title').content = view === 'live' ? 'SVQL Live' : 'Sett Valley Quiz League';
+  document.title = view === 'live' ? 'SVQL Live' : 'Sett Valley Quiz League';
   document.body.classList.remove('menu-open'); $('menu-btn').setAttribute('aria-expanded', 'false');
   document.querySelectorAll('#app-bar a').forEach(a => { if (a.dataset.app === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'fixtures' && league && !route.scrolled) {
