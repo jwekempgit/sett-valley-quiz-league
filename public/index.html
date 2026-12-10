@@ -325,7 +325,7 @@ form.send { display: grid; gap: 16px }
 .lv-sub { font-size: .85rem; color: var(--muted) }
 .lv-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px }
 .lv-list li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px; display: grid; gap: 6px }
-.lv-top { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap }
+.lv-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px }
 .lv-st { font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 10px; background: var(--line); color: var(--muted) }
 .lv-st.on { background: #fff1cc; color: #8a5a00 }
 .lv-st.ready { background: #dcecff; color: #1d4f8a }
@@ -336,7 +336,7 @@ form.send { display: grid; gap: 16px }
 .lv-sc .n { font: 800 1.35rem var(--font-body); font-variant-numeric: tabular-nums; text-align: center }
 .lv-sc .dash { font-weight: 700; color: var(--muted) }
 .lv-first { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #1d6fd1 }
-.lv-meta { font-size: .8rem; color: var(--muted) }
+.lv-meta { font-size: .8rem; color: var(--muted); text-align: right }
 .sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
 .sc-hist li { border-top: 1px solid var(--line) }
 .sc-hist li:first-child { border-top: 0 }
@@ -1447,7 +1447,7 @@ function renderLive() {
     const meta = d && d.updated && !sent ? ukTime(d.updated) : '';
     const dot = side => first === side ? '<i class="lv-first" title="Went first"></i>' : '';
     return `<li><div class="lv-sc"><span class="t h">${dot('Home')}<span>${esc(m.home)}</span></span><span class="n">${hs}</span><span class="dash">–</span><span class="n">${as}</span><span class="t a"><span>${esc(m.away)}</span>${dot('Away')}</span></div>
-      <div class="lv-top">${st}${meta ? `<span class="lv-meta">${meta}</span>` : ''}</div></li>`;
+      <div class="lv-top"><span></span>${st}<span class="lv-meta">${meta}</span></div></li>`;
   }).join('');
 }
 
