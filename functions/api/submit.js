@@ -1,5 +1,6 @@
 import { checkScores, answersMatch } from '../../lib/league.js';
 import { loadLeague, londonToday } from './league.js';
+import { markSubmitted } from './live.js';
 
 // POST /api/submit: anyone from either team sends the final score, using the one score code the whole league
 // shares (the Cloudflare secret SCORE_CODE; if it isn't set, no code is asked for). The site checks the match and the numbers, then hands it to
@@ -43,6 +44,9 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Couldn’t reach the league sheet. Please try again in a minute.' }, 502);
   }
   if (!result.ok) return json({ error: result.error || 'The sheet didn’t accept the score.' }, 400);
+
+  // For the Live page: when this score went in. Never stops the score being sent.
+  try { await markSubmitted(env, week.week, match.home, match.away, homeScore, awayScore); } catch {}
 
   const origin = new URL(request.url).origin;
   await caches.default.delete(new Request(`${origin}/api/league`));
