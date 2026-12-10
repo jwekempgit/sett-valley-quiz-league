@@ -336,6 +336,7 @@ form.send { display: grid; gap: 16px }
 .lv-sc .n { font: 800 1.35rem var(--font-body); font-variant-numeric: tabular-nums; text-align: center }
 .lv-sc .dash { font-weight: 700; color: var(--muted) }
 .lv-first { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #1d6fd1 }
+.lv-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px }
 .lv-meta { font-size: .8rem; color: var(--muted); text-align: right }
 .sc-hist { list-style: none; margin: 0; padding: 0; display: grid }
 .sc-hist li { border-top: 1px solid var(--line) }
@@ -496,6 +497,7 @@ footer a { color: inherit }
       <div class="lv-sub"><span class="pill">Live</span> · <span id="lv-upd"></span></div>
       <div id="lv-note" class="notice" hidden></div>
       <ul class="lv-list" id="lv-list"></ul>
+      <div class="lv-foot"><button class="btn ghost" type="button" id="lv-clear">Clear all</button><span class="small muted" id="lv-clear-msg"></span></div>
     </article>
   </section>
   <section class="view" id="view-scored" hidden>
@@ -1450,6 +1452,23 @@ function renderLive() {
       <div class="lv-top"><span></span>${st}<span class="lv-meta">${meta}</span></div></li>`;
   }).join('');
 }
+
+// Clear all: wipes every match's live progress (not the sheet). Uses this phone's score code, or asks for it.
+$('lv-clear').addEventListener('click', async () => {
+  const msg = $('lv-clear-msg');
+  if (!confirm('Clear all live scores? Submitted scores in the sheet are kept.')) return;
+  let code = store.get('svql-code') || '';
+  if (!code) { code = (prompt('Score code') || '').trim(); if (!code) return; }
+  msg.textContent = 'Clearing…';
+  try {
+    const r = await fetch('/api/live', { method: 'DELETE', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { if (r.status === 403) store.set('svql-code', ''); msg.textContent = d.error || 'Couldn’t clear. Try again.'; return; }
+    store.set('svql-code', code);
+    msg.textContent = 'Cleared.';
+    liveData = { matches: {} }; renderLive(); liveFetch();
+  } catch { msg.textContent = 'Couldn’t clear. Check the signal and try again.'; }
+});
 
 function route() {
   const [name, arg] = (location.hash || '#home').slice(1).split('/');
