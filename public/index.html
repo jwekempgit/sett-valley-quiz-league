@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#143a5e">
 <meta name="description" content="Sett Valley Quiz League: league table, fixtures, results and who is setting the questions each week.">
 <title>Sett Valley Quiz League</title>
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png" id="ic-fav">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" id="ic-touch">
+<meta name="apple-mobile-web-app-title" content="Sett Valley Quiz League" id="ic-title">
 <script>/* Light or dark from Settings, set before the page draws so it doesn't flash. */ try { const t = localStorage.getItem('svql-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -1461,6 +1462,11 @@ function route() {
   const tab = { scored: 'score', live: '', table: 'extras', questions: 'extras', rules: 'extras', join: 'extras' }[view] || view;
   document.body.classList.toggle('on-score', view === 'score');
   document.body.classList.toggle('on-live', view === 'live');
+  // The Live page has its own icon and name, so it can be added to a home screen as its own app.
+  $('ic-touch').href = view === 'live' ? '/live-touch-icon.png' : '/apple-touch-icon.png';
+  $('ic-fav').href = view === 'live' ? '/live-favicon.png' : '/favicon.png';
+  $('ic-title').content = view === 'live' ? 'SVQL Live' : 'Sett Valley Quiz League';
+  document.title = view === 'live' ? 'SVQL Live' : 'Sett Valley Quiz League';
   document.body.classList.remove('menu-open'); $('menu-btn').setAttribute('aria-expanded', 'false');
   document.querySelectorAll('#app-bar a').forEach(a => { if (a.dataset.app === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (view === 'fixtures' && league && !route.scrolled) {
