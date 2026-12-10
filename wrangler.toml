@@ -1,3 +1,8 @@
 name = "sett-valley-quiz-league"
 compatibility_date = "2026-10-01"
 pages_build_output_dir = "public"
+
+# Live page progress (functions/api/live.js). Namespace "svql-live", created in the Cloudflare dashboard.
+[[kv_namespaces]]
+binding = "LIVE"
+id = "308b9d4eedcc4dbaa1b936fe5ecd34be"
