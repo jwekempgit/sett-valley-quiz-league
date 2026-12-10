@@ -321,6 +321,8 @@ form.send { display: grid; gap: 16px }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sc-q .opts button.a[aria-pressed="true"], :root:not([data-theme="light"]) .sc-q .opts button.b[aria-pressed="true"] { color: #03211b } }
 .sc-q.done { opacity: .92 }
 .sc-q.locked { opacity: .45 }
+.lv-title { margin: 0; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.lv-sub { font-size: .85rem; color: var(--muted) }
 .lv-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px }
 .lv-list li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px }
 .lv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
@@ -487,7 +489,8 @@ footer a { color: inherit }
   </section>
   <section class="view" id="view-live" hidden>
     <article class="card">
-      <div class="card-head"><div><span class="pill">Live</span><h2 id="lv-title">Live scores</h2></div><span class="small muted" id="lv-upd"></span></div>
+      <h2 class="lv-title" id="lv-title">Live scores</h2>
+      <div class="lv-sub"><span class="pill">Live</span> · <span id="lv-upd"></span></div>
       <div id="lv-note" class="notice" hidden></div>
       <ul class="lv-list" id="lv-list"></ul>
     </article>
@@ -1419,7 +1422,7 @@ async function liveFetch() {
 function renderLive() {
   const w = liveWeek();
   if (!w) { $('lv-title').textContent = 'Live scores'; $('lv-list').innerHTML = '<li class="muted">No matches coming up.</li>'; return; }
-  $('lv-title').textContent = `Week ${w.week} · ${longDay(w.date)}`;
+  $('lv-title').textContent = `Week ${w.week} · ${day(w.date)}`;
   $('lv-upd').textContent = `Updated ${ukTime(new Date().toISOString())}`;
   const note = $('lv-note');
   note.hidden = !liveData.off;
