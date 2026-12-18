@@ -1,0 +1,374 @@
+{
+ "date": "2026-12-17",
+ "halves": [
+  {
+   "title": "First half",
+   "questions": [
+    {
+     "n": 1,
+     "q": "King Wenceslaus 1st, the subject of a popular Christmas carol, was the ruler of which former country?",
+     "a": "Bohemia"
+    },
+    {
+     "n": 2,
+     "q": "Which South African actress won an Oscar in 2000 for her leading role in the film Monster?",
+     "a": "Charlize Theron"
+    },
+    {
+     "n": 3,
+     "q": "Which is London's oldest football club in the top four divisions?",
+     "a": "Fulham"
+    },
+    {
+     "n": 4,
+     "q": "Washington DC is served by two main passenger airports. Dulles is one, what is the name of the other?",
+     "a": "Ronald Reagan (DCA)"
+    },
+    {
+     "n": 5,
+     "q": "What was the nationality of the famous virtuoso violinist Sarasate?",
+     "a": "Spanish"
+    },
+    {
+     "n": 6,
+     "q": "In Homer's \"Odyssey\", after the fall of Troy, how many years did it take for Odysseus to return to Ithaca from Troy?",
+     "a": "10 years"
+    },
+    {
+     "n": 7,
+     "q": "The English Civil War battle of Naseby in 1645 was fought in which county?",
+     "a": "Northamptonshire"
+    },
+    {
+     "n": 8,
+     "q": "Who set a new World Record for running a mile this year (2026)?",
+     "a": "Josh Kerr"
+    },
+    {
+     "n": 9,
+     "q": "Who painted “Le Déjeuner sur l’herbe” (Lunch on the grass)?",
+     "a": "Édouard Manet",
+     "u": [
+      "Manet"
+     ]
+    },
+    {
+     "n": 10,
+     "q": "To within 10 years, in what year was the first flight made from Manchester? Think carefully!",
+     "a": "1785 (so accept 1775 to 1795) (by James Sadler, from what is now Balloon Street)"
+    },
+    {
+     "n": 11,
+     "q": "What is the name of the London theatre soon to be called the Judi Dench Theatre?",
+     "a": "The Shaftesbury"
+    },
+    {
+     "n": 12,
+     "q": "3 films have won 11 Oscars. Only one won everything it was nominated for. Which one?",
+     "a": "Lord of the Rings: Return of the King"
+    },
+    {
+     "n": 13,
+     "q": "What is the name of Anthropic's publicly available AI assistant?",
+     "a": "Claude"
+    },
+    {
+     "n": 14,
+     "q": "The song \"It Was a Lover and His Lass\" forms part of which Shakespeare play?",
+     "a": "As You Like It"
+    },
+    {
+     "n": 15,
+     "q": "Which British player reached the Men's Singles Semi-Finals at Wimbledon this year following a wildcard entry?",
+     "a": "Arthur Fery"
+    },
+    {
+     "n": 16,
+     "q": "The US singer Charlene topped the UK Singles Chart in 1982 with which song?",
+     "a": "I've Never Been to Me"
+    },
+    {
+     "n": 17,
+     "q": "Who wrote the poem \"To a Skylark\"?",
+     "a": "Percy Bysshe Shelley (Starts: \"Hail to thee, blithe spirit!\")"
+    },
+    {
+     "n": 18,
+     "q": "In 2026, why was the name Navi Pillay in the news?",
+     "a": "She was the winner of the Nobel Prize for Peace"
+    },
+    {
+     "n": 19,
+     "q": "In which decade (allow one each way) was the Antonine Wall in Scotland constructed?",
+     "a": "140s AD"
+    },
+    {
+     "n": 20,
+     "q": "The controversial oil field Rosebank is situated close to the boundary of two UK Met Office shipping areas. Name one of them.",
+     "a": "Fair Isle and Faroes"
+    },
+    {
+     "n": 21,
+     "q": "In the 2026 Eurovision Song Contest the artist representing the UK was called Look Mum No Computer - what was the name of the song?",
+     "a": "Eins, Zwei, Drei"
+    },
+    {
+     "n": 22,
+     "q": "At the 2024 Olympics in Paris, a bronze medal in the 10m synchronised diving event was won by the daughter of her more famous maître d’hôtel and TV personality father. Who is he?",
+     "a": "Fred Sirieix (She is Andrea Spendolini-Sirieix)"
+    },
+    {
+     "n": 23,
+     "q": "What is Miatta Fahnbulleh's role in government?",
+     "a": "Minister for Energy Security and Net Zero"
+    },
+    {
+     "n": 24,
+     "q": "What is the most spoken first language in Africa?",
+     "a": "Arabic"
+    },
+    {
+     "n": 25,
+     "q": "In what activity would you find the move “throwaway oversway”?",
+     "a": "Ballroom dancing (accept waltz or foxtrot)"
+    },
+    {
+     "n": 26,
+     "q": "What did Sofia Demetriades win this year?",
+     "a": "The BBC Young Musician contest",
+     "u": [
+      "BBC Young Musician"
+     ]
+    },
+    {
+     "n": 27,
+     "q": "To within two years, in what year was Private Eye founded?",
+     "a": "1961 (so accept 1959 to 1963)"
+    },
+    {
+     "n": 28,
+     "q": "What is depicted, together with a football, on the badge of Premier League Club Ipswich Town?",
+     "a": "A Shire horse",
+     "u": [
+      "horse"
+     ]
+    },
+    {
+     "n": 29,
+     "q": "What is the last element that a star can make by fusion where the process releases energy?",
+     "a": "Iron"
+    },
+    {
+     "n": 30,
+     "q": "In the nursery rhyme, who \"Put in his thumb and pulled out a plum\" when eating a Christmas pie?",
+     "a": "Little Jack Horner"
+    }
+   ],
+   "spares": [
+    {
+     "q": "Who was the first ruling monarch of Great Britain?",
+     "a": "Queen Anne"
+    },
+    {
+     "q": "What word was coined by John Stuart Mill to describe any imaginary place where everything is as bad as can be?",
+     "a": "Dystopia or Dystopian"
+    },
+    {
+     "q": "There were 5 Traitors in total on this year's Celebrity Traitors. The last one eliminated was King Kenny. Who was the traitor eliminated just before him?",
+     "a": "Maya Jama"
+    }
+   ]
+  },
+  {
+   "title": "Second half",
+   "questions": [
+    {
+     "n": 31,
+     "q": "Who is the male face of the M&S TV ad this Christmas?",
+     "a": "James Norton"
+    },
+    {
+     "n": 32,
+     "q": "Apart from 'The Baggies' what is the other official nickname of this Midlands' football club?",
+     "a": "The Throstles (the club is West Bromwich Albion)"
+    },
+    {
+     "n": 33,
+     "q": "In 2026, why was the name Christa Pike in the news?",
+     "a": "She was the American woman who survived the death sentence by lethal injection",
+     "u": [
+      "survived the death sentence"
+     ]
+    },
+    {
+     "n": 34,
+     "q": "Who composed “The Lark Ascending”?",
+     "a": "Ralph Vaughan Williams",
+     "u": [
+      "Vaughan Williams"
+     ]
+    },
+    {
+     "n": 35,
+     "q": "Commemorating America's westward expansion, which is the tallest man-made monument in the U.S.A.?",
+     "a": "St. Louis Gateway Arch (accept St. Louis Arch or Gateway Arch)",
+     "u": [
+      "St. Louis Gateway"
+     ]
+    },
+    {
+     "n": 36,
+     "q": "Who painted the work which came to be known as \"The Rokeby Venus\"?",
+     "a": "Diego Velasquez",
+     "u": [
+      "Velasquez"
+     ]
+    },
+    {
+     "n": 37,
+     "q": "Who won the Tour de France for the 5th time this year?",
+     "a": "Tadej Pogačar",
+     "u": [
+      "Pogačar"
+     ]
+    },
+    {
+     "n": 38,
+     "q": "What was the former name of the London theatre now called the Pinter Theatre?",
+     "a": "The Comedy Theatre"
+    },
+    {
+     "n": 39,
+     "q": "In Homer's \"Iliad\", Andromache was the wife of which hero?",
+     "a": "Hector"
+    },
+    {
+     "n": 40,
+     "q": "High speed matrix calculations and the terms GPUs, NPUs, and TPUs, are associated with what innovation?",
+     "a": "AI (Graphic, Neural and Tensor Processing Units)"
+    },
+    {
+     "n": 41,
+     "q": "What recently became the highest grossing film of all time?",
+     "a": "Avengers: Endgame (passed Avatar [2009] after a re-release)"
+    },
+    {
+     "n": 42,
+     "q": "The battle of Sedgemoor in 1685 was fought in which county?",
+     "a": "Somerset"
+    },
+    {
+     "n": 43,
+     "q": "Scottish singer, Lena Martell topped the UK Singles Chart in 1979 with which song?",
+     "a": "One Day at a Time"
+    },
+    {
+     "n": 44,
+     "q": "Who was the most frequent opponent of Bronx Bull, Jake La Motta, in professional Middleweight Boxing bouts?",
+     "a": "Sugar Ray Robinson (they fought 6 times)"
+    },
+    {
+     "n": 45,
+     "q": "\"Full Fathom Five Thy Father Lies\" is the opening line of a song from which Shakespeare play?",
+     "a": "The Tempest (Ariel's song)"
+    },
+    {
+     "n": 46,
+     "q": "What is Kanishka Narayan's role in government?",
+     "a": "Minister for AI"
+    },
+    {
+     "n": 47,
+     "q": "Who is the mother of actress Maya Hawke?",
+     "a": "Uma Thurman"
+    },
+    {
+     "n": 48,
+     "q": "Which English buccaneer won a royal pardon and became Lieutenant Governor of Jamaica?",
+     "a": "Henry Morgan"
+    },
+    {
+     "n": 49,
+     "q": "Excluding the M25 crossing, which London bridge is the furthest downstream?",
+     "a": "Tower Bridge"
+    },
+    {
+     "n": 50,
+     "q": "Robert Harris's latest novel follows the career of which Roman general and statesman?",
+     "a": "Marcus Vipsanius Agrippa",
+     "u": [
+      "Agrippa"
+     ]
+    },
+    {
+     "n": 51,
+     "q": "What word means the study of language including the historical study of written and oral sources?",
+     "a": "Philology"
+    },
+    {
+     "n": 52,
+     "q": "What was the first successful arcade video game released by Atari in 1972?",
+     "a": "Pong"
+    },
+    {
+     "n": 53,
+     "q": "Who this year won a Gold Medal at the Winter Olympics in Cortina in the mixed team skeleton bob, has joined the cast of Gladiators, and has become a Strictly Come Dancing star?",
+     "a": "Tabby Stoecker"
+    },
+    {
+     "n": 54,
+     "q": "Which country won the 2026 Eurovision Song Contest?",
+     "a": "Bulgaria (With Bangaranga performed by Dara)"
+    },
+    {
+     "n": 55,
+     "q": "What fashion house designed the cooling and ventilating onesie which forms the undergarment in NASA's latest space suit for the Artemis mission?",
+     "a": "Prada"
+    },
+    {
+     "n": 56,
+     "q": "What is the native or other name for a Russian wolfhound?",
+     "a": "A Borzoi"
+    },
+    {
+     "n": 57,
+     "q": "Which EFL Championship team's badge bears the motto Arte et Labore?",
+     "a": "Blackburn Rovers"
+    },
+    {
+     "n": 58,
+     "q": "The change of state from a gas to a solid without going through a liquid state is called what?",
+     "a": "Deposition (Opposite to sublimation)"
+    },
+    {
+     "n": 59,
+     "q": "What was Cliff Richard's first UK No.1?",
+     "a": "Living Doll (1959)"
+    },
+    {
+     "n": 60,
+     "q": "Who wrote the song “White Christmas”?",
+     "a": "Irving Berlin"
+    }
+   ],
+   "spares": [
+    {
+     "q": "The explorer, Richard Burton, contended with which other British explorer over differing claims as to the original source of the White River Nile?",
+     "a": "John Speke",
+     "u": [
+      "Speke"
+     ]
+    },
+    {
+     "q": "Whose last words are variously reported as: “How is the empire”; or “Bugger Bognor”?",
+     "a": "George V"
+    },
+    {
+     "q": "A Perdix perdix in a Pyrus communis. What comes next?",
+     "a": "2 turtle doves (accept 2 Streptopelia turtur!)"
+    }
+   ]
+  }
+ ],
+ "spares": []
+}
